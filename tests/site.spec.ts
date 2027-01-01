@@ -322,7 +322,19 @@ test("UI renders dynamic career durations, confirmed dates, and local recruiter 
   await page.goto("./#/contact");
   await expect(page.locator("main")).toContainText("rajvdm992@gmail.com");
   await expect(page.locator("main")).not.toContainText("contact@rajkumar.dev");
-  await expect(page.locator("footer a[href='mailto:rajvdm992@gmail.com']")).toHaveCount(1);
+  await expect(
+    page.locator(
+      "main a[href='https://www.linkedin.com/in/rajkumar-selvaraj-6bb124256']",
+    ),
+  ).toHaveAttribute("target", "_blank");
+  await expect(
+    page.locator(
+      "footer a[href='https://www.linkedin.com/in/rajkumar-selvaraj-6bb124256']",
+    ),
+  ).toHaveAttribute("target", "_blank");
+  await expect(
+    page.locator("footer a[href='mailto:rajvdm992@gmail.com']"),
+  ).toHaveCount(1);
 
   await page.goto("./#/ai");
   await page
