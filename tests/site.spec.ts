@@ -380,6 +380,11 @@ test("Floating bot widget shows home popup, docks on scroll, dismisses, and hide
     await expect(popup).toBeVisible();
     await expect(popup).toContainText("Need help knowing about my boss?");
     await expect(widget).not.toHaveClass(/\bdocked\b/);
+    const popupBox = await popup.boundingBox();
+    expect(popupBox?.x ?? -1).toBeGreaterThanOrEqual(0);
+    if (width === 1440) {
+      expect(popupBox?.height ?? 999).toBeLessThan(48);
+    }
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);

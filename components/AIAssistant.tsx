@@ -294,7 +294,7 @@ export default function Assistant() {
               id="ai-question-input"
               value={input}
               onChange={(e) => set(e.target.value)}
-              placeholder="Ask about projects, skills, or contact…"
+              placeholder="Ask about Rajkumar…"
               maxLength={800}
               autoComplete="off"
               required
