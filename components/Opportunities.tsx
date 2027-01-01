@@ -2,7 +2,8 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import land from "../data/land.json";
-import { profile } from "../data/profile";
+import { CAREER_DATES, careerYearsBadge, profile } from "../data/profile";
+import { useCareerNow } from "./useCareerNow";
 import "./opportunities.css";
 
 const places = [
@@ -40,10 +41,14 @@ const places = [
   },
 ];
 export function Highlights() {
+  const now = useCareerNow();
   return (
     <dl className="highlights" aria-label="Professional highlights">
       {[
-        ["3+", "Years of experience"],
+        [
+          careerYearsBadge(CAREER_DATES.careerStart, now),
+          "Years since career start",
+        ],
         ["4", "Financial systems integrated"],
         ["2", "Domains · Finance and ERP"],
         ["1", "Java certification"],

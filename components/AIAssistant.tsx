@@ -1,4 +1,4 @@
-import { recruiterAnswers } from "../data/profile";
+import { getRecruiterAnswer, recruiterQuestions } from "../data/profile";
 import { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { chat } from "../services/api";
@@ -16,10 +16,11 @@ export default function Assistant() {
     if (busy || !text.trim()) return;
     update((old) => [...old, { user: true, text }]);
     set("");
-    if (Object.hasOwn(recruiterAnswers, text.trim())) {
+    const localAnswer = getRecruiterAnswer(text.trim());
+    if (localAnswer !== undefined) {
       update((old) => [
         ...old,
-        { user: false, profile: true, text: recruiterAnswers[text.trim()] },
+        { user: false, profile: true, text: localAnswer },
       ]);
       return;
     }
@@ -65,7 +66,7 @@ export default function Assistant() {
           {[
             "What did Rajkumar build in Fineract?",
             "What is his Java experience?",
-            ...Object.keys(recruiterAnswers),
+            ...recruiterQuestions,
           ].map((q) => (
             <button className="btn" key={q} onClick={() => send(q)}>
               {q}

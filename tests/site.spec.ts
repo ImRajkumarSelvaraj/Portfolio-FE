@@ -1,4 +1,10 @@
 import { test, expect } from "@playwright/test";
+import {
+  CAREER_DATES,
+  careerDuration,
+  careerYearsBadge,
+  getRecruiterAnswer,
+} from "../data/profile";
 for (const width of [360, 768, 1440]) {
   test("Navigation and layout at " + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 880 });
@@ -189,4 +195,125 @@ test("Recruiter answers work without the AI service", async ({ page }) => {
     await page.getByText("Clear chat").click();
   }
   expect(calls).toEqual([]);
+});
+
+test("Career duration calculations handle anniversaries, rollover, gaps, and IST boundary", () => {
+  const jan2027 = new Date("2027-01-01T06:00:00Z");
+  expect(careerDuration(CAREER_DATES.careerStart, jan2027)).toBe(
+    "4 years, 2 months",
+  );
+  expect(careerDuration(CAREER_DATES.fullTimeStart, jan2027)).toBe(
+    "3 years, 5 months",
+  );
+  expect(careerYearsBadge(CAREER_DATES.careerStart, jan2027)).toBe("4+");
+
+  // Exact anniversaries
+  expect(careerDuration("2022-11", new Date("2023-11-01T00:00:00Z"))).toBe(
+    "1 year",
+  );
+  expect(careerDuration("2022-11", new Date("2024-11-15T00:00:00Z"))).toBe(
+    "2 years",
+  );
+  expect(careerDuration("2022-11", new Date("2027-11-01T00:00:00Z"))).toBe(
+    "5 years",
+  );
+  expect(careerYearsBadge("2022-11", new Date("2027-11-01T00:00:00Z"))).toBe(
+    "5+",
+  );
+
+  // Month/year rollover in Asia/Kolkata (IST = UTC+05:30)
+  expect(careerDuration("2022-11", new Date("2026-12-31T18:29:00Z"))).toBe(
+    "4 years, 1 month",
+  );
+  expect(careerDuration("2022-11", new Date("2026-12-31T18:30:00Z"))).toBe(
+    "4 years, 2 months",
+  );
+
+  // Singular/plural
+  expect(careerDuration("2026-12", jan2027)).toBe("1 month");
+  expect(careerDuration("2026-11", jan2027)).toBe("2 months");
+  expect(careerDuration("2026-01", jan2027)).toBe("1 year");
+  expect(careerDuration("2025-12", jan2027)).toBe("1 year, 1 month");
+  expect(careerDuration("2025-11", jan2027)).toBe("1 year, 2 months");
+  expect(careerDuration("2024-12", jan2027)).toBe("2 years, 1 month");
+
+  // Zero and future dates clamp to 0 months / 0+
+  expect(careerDuration("2027-01", jan2027)).toBe("0 months");
+  expect(careerDuration("2027-02", jan2027)).toBe("0 months");
+  expect(careerYearsBadge("2027-02", jan2027)).toBe("0+");
+
+  // Gap semantics: continues increasing past Dec 2026 employment end
+  expect(
+    careerDuration(CAREER_DATES.careerStart, new Date("2028-02-10T00:00:00Z")),
+  ).toBe("5 years, 3 months");
+  expect(
+    careerDuration(
+      CAREER_DATES.fullTimeStart,
+      new Date("2028-02-10T00:00:00Z"),
+    ),
+  ).toBe("4 years, 6 months");
+
+  // Invalid date format
+  expect(() => careerDuration("2022-13", jan2027)).toThrow();
+
+  // Dynamic recruiter answer computed at call time
+  expect(getRecruiterAnswer("How long ago did his career start?", jan2027)).toContain(
+    "4 years, 2 months",
+  );
+  expect(
+    getRecruiterAnswer(
+      "How long ago did his career start?",
+      new Date("2027-11-01T00:00:00Z"),
+    ),
+  ).toContain("5 years");
+});
+
+test("UI renders dynamic career durations, confirmed dates, and local recruiter answer", async ({
+  page,
+}) => {
+  const calls: string[] = [];
+  await page.route("**/api/**", (r) => {
+    calls.push(r.request().url());
+    return r.abort();
+  });
+  await page.clock.setFixedTime(new Date("2027-01-01T06:00:00Z"));
+  await page.goto("./");
+  await expect(page.locator(".hero .meta")).toContainText(
+    "4 years, 2 months since career start",
+  );
+  await expect(page.locator(".highlights")).toContainText("4+");
+  await expect(page.locator(".highlights")).toContainText(
+    "Years since career start",
+  );
+
+  await page.goto("./#/about");
+  await expect(page.locator("main")).toContainText("4 years, 2 months ago");
+  await expect(page.locator("main")).toContainText("3 years, 5 months ago");
+
+  await page.goto("./#/experience");
+  await expect(page.locator("main")).toContainText("Zuci Systems");
+  await expect(page.locator("main")).toContainText(
+    "Internship · Nov 2022 – Jul 2023",
+  );
+  await expect(page.locator("main")).toContainText(
+    "Software Developer · Aug 2023 – Dec 2026",
+  );
+  await expect(page.locator("main")).toContainText("Aug 2023 – Apr 2026");
+
+  await page.goto("./#/ai");
+  await page
+    .getByRole("button", { name: "How long ago did his career start?" })
+    .click();
+  await expect(page.getByRole("log")).toContainText("4 years, 2 months");
+  await expect(page.getByRole("log")).toContainText("3 years, 5 months");
+  await expect(page.getByRole("log")).toContainText("employment gaps");
+  expect(calls).toEqual([]);
+
+  // Verify rollover renders updated anniversary values
+  await page.clock.setFixedTime(new Date("2027-11-01T00:00:00Z"));
+  await page.goto("./");
+  await expect(page.locator(".hero .meta")).toContainText(
+    "5 years since career start",
+  );
+  await expect(page.locator(".highlights")).toContainText("5+");
 });

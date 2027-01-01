@@ -13,7 +13,7 @@ Use Node 22 and npm. Run `npm ci` then `npm run dev`. Open the URL printed by Vi
 
 ## Public content
 
-Edit data/profile.ts and data/projects.json. Update the employment dates in components/About.tsx and the experience summary in components/Home.tsx when needed. The LinkedIn link stays hidden until profile.linkedin is populated. The public résumé omits private contact details and client names. Update resume.html and print it to data/resume.pdf using A4 with headers and footers turned off. Verify the mailbox, dates and role descriptions before release.
+Edit `CAREER_DATES` and profile details in `data/profile.ts`, and project records in `data/projects.json`. Career elapsed durations update dynamically on the client using `Asia/Kolkata` calendar months. Update employment history dates in `components/About.tsx` when needed. The LinkedIn link stays hidden until `profile.linkedin` is populated. The public résumé omits private contact details and client names. Update `resume.html` and print it to `data/resume.pdf` using A4 with headers and footers turned off. Verify the mailbox, dates and role descriptions before release.
 
 ## Services
 

@@ -1,9 +1,11 @@
 import { Link, useLocation } from "react-router-dom";
 import { projects } from "./Projects";
-import { careerDuration } from "../data/profile";
+import { CAREER_DATES, careerDuration } from "../data/profile";
+import { useCareerNow } from "./useCareerNow";
 import { Resume } from "./Home";
 export default function About() {
   const work = useLocation().pathname === "/experience";
+  const now = useCareerNow();
   return (
     <article className="narrow page">
       <div className="eyebrow">{work ? "02 / Career" : "04 / Profile"}</div>
@@ -34,8 +36,13 @@ export default function About() {
         <>
           <p>
             I’m Rajkumar Selvaraj, a Java backend engineer based in Chennai,
-            India. My career started {careerDuration("2022-11")} ago, including my internship. My full-time career started {careerDuration("2023-08")} ago. My work has focused on financial software and enterprise modernization. I especially enjoy translating
-            business rules into code that people can rely on.
+            India. My career started{" "}
+            {careerDuration(CAREER_DATES.careerStart, now)} ago, including my
+            internship. My full-time career started{" "}
+            {careerDuration(CAREER_DATES.fullTimeStart, now)} ago. My work has
+            focused on financial software and enterprise modernization. I
+            especially enjoy translating business rules into code that people
+            can rely on.
           </p>
           <p>
             One example is a bond that pays interest more often than it repays
