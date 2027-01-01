@@ -102,7 +102,7 @@ export default function Assistant() {
         </h1>
         <p>
           Instant answers cover common hiring questions. Everything else is
-          handled by a Gemini tool-calling agent across modular profile topics.
+          handled by an AI tool-calling agent across modular profile topics.
         </p>
       </div>
 
@@ -116,7 +116,7 @@ export default function Assistant() {
               <strong>Rajkumar’s AI Assistant</strong>
               <span>
                 <i className="chat-status-dot" aria-hidden="true" />
-                Tool-backed · Gemini
+                Tool-backed · AI
               </span>
             </div>
           </div>
@@ -294,7 +294,7 @@ export default function Assistant() {
               id="ai-question-input"
               value={input}
               onChange={(e) => set(e.target.value)}
-              placeholder="Ask about projects, skills, relocation, or contact…"
+              placeholder="Ask about projects, skills, or contact…"
               maxLength={800}
               autoComplete="off"
               required

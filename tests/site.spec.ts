@@ -363,3 +363,52 @@ test("UI renders dynamic career durations, confirmed dates, and local recruiter 
   );
   await expect(page.locator(".highlights")).toContainText("5+");
 });
+
+test("Floating bot widget shows home popup, docks on scroll, dismisses, and hides Gemini branding", async ({
+  page,
+}) => {
+  await page.route("**/api/**", (r) => r.abort());
+  for (const width of [360, 768, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("./");
+
+    const widget = page.locator(".chat-widget");
+    const popup = page.locator(".chat-widget-popup");
+    const botLink = page.getByRole("link", { name: "Ask AI about Rajkumar" });
+
+    await expect(botLink).toBeVisible();
+    await expect(popup).toBeVisible();
+    await expect(popup).toContainText("Need help knowing about my boss?");
+    await expect(widget).not.toHaveClass(/\bdocked\b/);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+
+    await page.evaluate(() => window.scrollTo(0, 500));
+    await expect(widget).toHaveClass(/\bdocked\b/);
+    await expect(popup).toBeHidden();
+    await expect(botLink).toBeVisible();
+
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect(widget).not.toHaveClass(/\bdocked\b/);
+    await expect(popup).toBeVisible();
+  }
+
+  // Non-home routes show the bot launcher without the home popup
+  await page.goto("./#/projects");
+  await expect(
+    page.getByRole("link", { name: "Ask AI about Rajkumar" }),
+  ).toBeVisible();
+  await expect(page.locator(".chat-widget-popup")).toHaveCount(0);
+
+  // Dismissing the popup keeps it closed in the current session
+  await page.goto("./");
+  await page.getByRole("button", { name: "Dismiss chat prompt" }).click();
+  await expect(page.locator(".chat-widget-popup")).toHaveCount(0);
+
+  // Clicking the bot icon navigates to /#/ai and no user-facing Gemini text appears
+  await page.getByRole("link", { name: "Ask AI about Rajkumar" }).click();
+  await expect(page).toHaveURL(/#\/ai$/);
+  await expect(page.locator("main")).not.toContainText(/gemini/i);
+  await expect(page.locator(".chat-widget")).toHaveCount(0);
+});

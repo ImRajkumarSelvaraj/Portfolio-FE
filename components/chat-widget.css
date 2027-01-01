@@ -1,0 +1,207 @@
+.chat-widget {
+  position: fixed;
+  right: 0;
+  bottom: 22px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transform: translateX(-22px);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.chat-widget.docked {
+  transform: translateX(0);
+}
+
+.chat-widget-btn {
+  position: relative;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: linear-gradient(145deg, #163731 0%, #0f2421 100%);
+  border: 1px solid #32685b;
+  color: var(--mint);
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.42),
+    0 0 0 1px rgba(118, 245, 202, 0.08);
+  transition:
+    width 0.25s ease,
+    height 0.25s ease,
+    border-radius 0.25s ease,
+    opacity 0.25s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.chat-widget-btn:hover,
+.chat-widget-btn:focus-visible {
+  border-color: var(--mint);
+  background: linear-gradient(145deg, #1b453d 0%, #122d29 100%);
+  color: #b3ffe4;
+  transform: translateY(-2px);
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.48),
+    0 0 18px rgba(118, 245, 202, 0.22);
+}
+
+.chat-widget-dot {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--mint);
+  border: 2px solid #0a1012;
+  box-shadow: 0 0 8px rgba(118, 245, 202, 0.65);
+  transition: opacity 0.2s ease;
+}
+
+.chat-widget.docked .chat-widget-btn {
+  width: 38px;
+  height: 46px;
+  border-radius: 999px 0 0 999px;
+  border-right: 0;
+  opacity: 0.72;
+  background: rgba(15, 36, 33, 0.9);
+  box-shadow: -4px 6px 20px rgba(0, 0, 0, 0.36);
+}
+
+.chat-widget.docked .chat-widget-dot {
+  opacity: 0;
+}
+
+.chat-widget.docked .chat-widget-btn:hover,
+.chat-widget.docked .chat-widget-btn:focus-visible {
+  width: 48px;
+  opacity: 1;
+  transform: translateY(0);
+  border-color: var(--mint);
+  background: linear-gradient(145deg, #1b453d 0%, #122d29 100%);
+}
+
+.chat-widget-popup {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(290px, calc(100vw - 92px));
+  padding: 10px 10px 10px 14px;
+  border-radius: 14px;
+  background: #112023;
+  border: 1px solid #2d554d;
+  color: #edf5f4;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.42),
+    0 0 0 1px rgba(118, 245, 202, 0.06);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(10px) scale(0.96);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.chat-widget-popup.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(0) scale(1);
+}
+
+.chat-widget-popup::after {
+  content: "";
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  background: #112023;
+  border-right: 1px solid #2d554d;
+  border-top: 1px solid #2d554d;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.chat-widget-popup:hover {
+  border-color: var(--mint);
+}
+
+.chat-widget-popup:hover::after {
+  border-color: var(--mint);
+}
+
+.chat-widget-popup-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.chat-widget-popup-link:hover {
+  color: var(--mint);
+}
+
+.chat-widget-dismiss {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  color: var(--muted);
+  background: transparent;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.chat-widget-dismiss:hover,
+.chat-widget-dismiss:focus-visible {
+  color: #f3f7f7;
+  background: rgba(118, 245, 202, 0.14);
+}
+
+@media (max-width: 780px) {
+  .chat-widget {
+    bottom: 16px;
+    transform: translateX(-14px);
+  }
+
+  .chat-widget.docked {
+    transform: translateX(0);
+  }
+
+  .chat-widget-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .chat-widget.docked .chat-widget-btn {
+    width: 34px;
+    height: 42px;
+  }
+
+  .chat-widget-popup {
+    max-width: calc(100vw - 80px);
+    padding: 9px 9px 9px 12px;
+    font-size: 12.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-widget,
+  .chat-widget-btn,
+  .chat-widget-popup,
+  .chat-widget-dot {
+    transition: none !important;
+  }
+}

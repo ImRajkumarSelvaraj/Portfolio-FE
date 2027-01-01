@@ -49,7 +49,6 @@ nav,
 footer,
 .links,
 .links a,
-.chat,
 .tabs,
 .tags {
   display: flex;
@@ -100,8 +99,7 @@ button:disabled {
   opacity: 0.55;
   cursor: default;
 }
-.btn,
-.chat {
+.btn {
   justify-content: center;
   gap: 10px;
   border: 1px solid #394749;
@@ -333,17 +331,6 @@ footer.wrap {
   width: 15px;
   margin-left: 6px;
 }
-.chat {
-  position: fixed;
-  bottom: 22px;
-  right: 22px;
-  background: #16332f;
-  color: var(--mint);
-  border-radius: 40px;
-  border-color: #326156;
-  padding: 12px 18px;
-  box-shadow: 0 6px 25px #0004;
-}
 label {
   display: block;
   margin-bottom: 20px;
@@ -485,10 +472,6 @@ main:focus {
     flex-direction: column;
     padding: 25px 0 90px;
   }
-  .chat {
-    right: 14px;
-    bottom: 14px;
-  }
   .eyebrow,
   small {
     font-size: 11px;
@@ -544,11 +527,6 @@ main:focus {
   transition-property: background-color, border-color, transform, color;
 }
 @media (max-width: 780px) {
-  .chat {
-    font-size: 0;
-    padding: 12px;
-    gap: 0;
-  }
   .hero .actions {
     display: grid;
     grid-template-columns: auto auto;
@@ -572,9 +550,6 @@ main:focus {
 @media (max-width: 780px) {
   .mobileAssistant {
     display: block;
-  }
-  .chat {
-    display: none;
   }
   .hero .actions {
     grid-template-columns: 1fr 1.25fr;

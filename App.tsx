@@ -4,10 +4,8 @@ import {
   Route,
   useLocation,
   Navigate,
-  Link,
 } from "react-router-dom";
 import { useEffect } from "react";
-import { MessageCircle } from "lucide-react";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Home from "./components/Home";
@@ -17,6 +15,7 @@ import Projects from "./components/Projects";
 import ProjectDetails from "./components/ProjectDetails";
 import Contact from "./components/Contact";
 import Assistant from "./components/AIAssistant";
+import ChatWidget from "./components/ChatWidget";
 import "./style.css";
 function Layout() {
   const { pathname } = useLocation();
@@ -51,11 +50,7 @@ function Layout() {
         </Routes>
       </main>
       <Footer />
-      {pathname != "/ai" && (
-        <Link to="/ai" className="chat" aria-label="Ask AI about Rajkumar">
-          <MessageCircle size={19} /> Ask AI
-        </Link>
-      )}
+      {pathname !== "/ai" && <ChatWidget />}
     </>
   );
 }
