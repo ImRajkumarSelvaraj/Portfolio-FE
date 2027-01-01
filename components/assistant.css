@@ -296,6 +296,24 @@
   border-color: #2a4942;
   background: #112521;
 }
+.retry-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--mint);
+  background: #132824;
+  border: 1px solid #2c5b50;
+  border-radius: 7px;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.retry-btn:hover:not(:disabled) {
+  border-color: var(--mint);
+  background: #18342e;
+}
 
 .chat-user-text {
   margin: 0;
@@ -392,6 +410,7 @@
   padding: 13px 16px;
 }
 .typing-dots {
+  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -412,6 +431,7 @@
 }
 .typing-label {
   font-size: 13px;
+  line-height: 1.4;
   color: var(--muted);
 }
 @keyframes chat-pulse {

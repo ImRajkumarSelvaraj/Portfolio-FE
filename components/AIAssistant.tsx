@@ -10,7 +10,7 @@ import {
   RotateCcw,
   Sparkles,
 } from "lucide-react";
-import { chat } from "../services/api";
+import { ApiError, chat } from "../services/api";
 import MarkdownText from "./MarkdownText";
 import "./assistant.css";
 
@@ -19,6 +19,7 @@ interface ChatMessage {
   text: string;
   profile?: boolean;
   error?: boolean;
+  retryText?: string;
 }
 
 const AI_STARTERS = [
@@ -30,6 +31,7 @@ export default function Assistant() {
   const [messages, update] = useState<ChatMessage[]>([]),
     [input, set] = useState(""),
     [busy, wait] = useState(false),
+    [slowWait, setSlowWait] = useState(false),
     [copiedIndex, setCopiedIndex] = useState<number | null>(null);
   const viewport = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -40,11 +42,24 @@ export default function Assistant() {
     }
   }, [messages, busy]);
 
-  async function send(text: string) {
+  useEffect(() => {
+    if (!busy) {
+      setSlowWait(false);
+      return;
+    }
+    const timer = window.setTimeout(() => setSlowWait(true), 5000);
+    return () => window.clearTimeout(timer);
+  }, [busy]);
+
+  async function send(text: string, retryIndex?: number) {
     const trimmed = text.trim();
     if (busy || !trimmed) return;
-    update((old) => [...old, { user: true, text }]);
-    set("");
+    if (retryIndex !== undefined) {
+      update((old) => old.filter((_, idx) => idx !== retryIndex));
+    } else {
+      update((old) => [...old, { user: true, text }]);
+      set("");
+    }
     const localAnswer = getRecruiterAnswer(trimmed);
     if (localAnswer !== undefined) {
       update((old) => [
@@ -57,13 +72,17 @@ export default function Assistant() {
     try {
       const { reply } = await chat(text);
       update((old) => [...old, { user: false, text: reply }]);
-    } catch {
+    } catch (err) {
+      const isRateLimited = err instanceof ApiError && err.status === 429;
       update((old) => [
         ...old,
         {
           user: false,
           error: true,
-          text: "I couldn’t get a reply. You can still explore my projects using the link below or try again.",
+          retryText: text,
+          text: isRateLimited
+            ? "Too many messages right now. Please wait a moment and try again."
+            : "I couldn’t get a reply. You can still explore my projects using the link below or try again.",
         },
       ]);
     } finally {
@@ -236,6 +255,17 @@ export default function Assistant() {
                         )}
                       </div>
                       <MarkdownText text={m.text} />
+                      {m.error && m.retryText && (
+                        <button
+                          type="button"
+                          className="retry-btn"
+                          disabled={busy}
+                          onClick={() => send(m.retryText!, i)}
+                        >
+                          <RotateCcw size={12} aria-hidden="true" />
+                          Retry
+                        </button>
+                      )}
                     </>
                   )}
                 </div>
@@ -253,7 +283,11 @@ export default function Assistant() {
                     <i />
                     <i />
                   </span>
-                  <span className="typing-label">Thinking…</span>
+                  <span className="typing-label">
+                    {slowWait
+                      ? "Waking up the assistant… (can take up to a minute on first visit)"
+                      : "Thinking…"}
+                  </span>
                 </div>
               </div>
             )}

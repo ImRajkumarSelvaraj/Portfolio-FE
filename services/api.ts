@@ -5,6 +5,14 @@ const base = (
 const contactEndpoint = (
   import.meta.env.VITE_FORMSPREE_URL || "https://formspree.io/f/mpprnndz"
 ).trim();
+export class ApiError extends Error {
+  status?: number;
+  constructor(message: string, status?: number) {
+    super(message);
+    this.name = "ApiError";
+    this.status = status;
+  }
+}
 async function post(
   url: string,
   data: object,
@@ -19,10 +27,10 @@ async function post(
     body: JSON.stringify(data),
     signal: AbortSignal.timeout(timeoutMs),
   });
-  if (!res.ok) throw Error("Request failed");
+  if (!res.ok) throw new ApiError("Request failed", res.status);
   const body: unknown = await res.json();
   if (!body || typeof body !== "object" || Array.isArray(body))
-    throw Error("Invalid response");
+    throw new ApiError("Invalid response");
   return body as Record<string, unknown>;
 }
 export async function chat(

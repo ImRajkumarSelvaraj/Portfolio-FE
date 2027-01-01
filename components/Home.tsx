@@ -29,9 +29,10 @@ export default function Home() {
           </h1>
           <h2>Java Backend Engineer</h2>
           <p>
-            I build financial software with Java, Spring Boot and Apache
-            Fineract. My work spans bond calculations, repayment schedules and
-            integrations with accounting systems.
+            I have experience building financial systems, enterprise
+            applications, and REST APIs—including loan and bond workflows,
+            calculation logic, system integrations, and ERP modernization using
+            Java, Spring Boot, Apache Fineract, and Python.
           </p>
           <p className="mobility">
             Open to permanent relocation worldwide and remote work from India.{" "}

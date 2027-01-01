@@ -73,32 +73,48 @@ for (const width of [360, 768, 1440]) {
   });
 }
 test("Chat and contact handle errors and successes", async ({ page }) => {
-  let ok = false;
-  await page.route("**/api/**", (r) =>
-    ok
-      ? r.fulfill({ json: { reply: "Test answer" } })
-      : r.abort(),
-  );
+  let mode: "abort" | "429" | "ok" = "abort";
+  await page.route("**/api/**", (r) => {
+    if (mode === "ok") return r.fulfill({ json: { reply: "Test answer" } });
+    if (mode === "429")
+      return r.fulfill({
+        status: 429,
+        json: { error: "Too many requests." },
+      });
+    return r.abort();
+  });
   await page.route("https://formspree.io/f/**", (r) =>
-    ok ? r.fulfill({ json: { ok: true } }) : r.abort(),
+    mode === "ok" ? r.fulfill({ json: { ok: true } }) : r.abort(),
   );
   await page.goto("./#/ai");
   await page.getByText("What did Rajkumar build in Fineract?").click();
   await expect(page.getByRole("log")).toContainText("couldn’t");
-  ok = true;
+  mode = "ok";
+  await page.getByRole("button", { name: "Retry" }).click();
+  await expect(page.getByRole("log")).toContainText("Test answer");
+  await expect(
+    page.getByRole("log").locator(".chat-row.user"),
+  ).toHaveCount(1);
+
+  mode = "429";
   await page.getByLabel("Your question").fill("Test");
   await page.getByText("Send", { exact: true }).click();
-  await expect(page.getByRole("log")).toContainText("Test answer");
+  await expect(page.getByRole("log")).toContainText(
+    "Too many messages right now",
+  );
+  mode = "ok";
+  await page.getByRole("button", { name: "Retry" }).click();
+  await expect(page.getByRole("log").locator(".chat-row.user")).toHaveCount(2);
   await page.getByText("Clear chat").click();
   await expect(page.getByRole("log")).toBeEmpty();
-  ok = false;
+  mode = "abort";
   await page.goto("./#/contact");
   await page.getByLabel("Name", { exact: true }).fill("Test");
   await page.getByLabel("Email", { exact: true }).fill("test@example.com");
   await page.getByLabel("Message", { exact: true }).fill("Demo");
   await page.getByText("Send message").click();
   await expect(page.getByRole("status")).toContainText("could not");
-  ok = true;
+  mode = "ok";
   await page.getByText("Send message").click();
   await expect(page.getByRole("status")).toContainText("Message sent!");
 });
@@ -289,6 +305,10 @@ test("UI renders dynamic career durations, confirmed dates, and local recruiter 
   });
   await page.clock.setFixedTime(new Date("2027-01-01T06:00:00Z"));
   await page.goto("./");
+  await expect(page.locator(".hero")).toContainText(
+    "I have experience building financial systems, enterprise applications, and REST APIs",
+  );
+  await expect(page.locator(".hero")).toContainText("ERP modernization");
   await expect(page.locator(".hero .meta")).toContainText(
     "4 years, 2 months since career start",
   );
