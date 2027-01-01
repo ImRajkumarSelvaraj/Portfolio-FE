@@ -51,7 +51,7 @@ export default function ChatWidget() {
             className="chat-widget-popup-link"
             tabIndex={showPopup ? 0 : -1}
           >
-            Need help knowing about my boss? 👀
+            Want to get to know my boss? 👀
           </Link>
           <button
             type="button"
