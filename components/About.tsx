@@ -1,5 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { projects } from "./Projects";
+import { careerDuration } from "../data/profile";
 import { Resume } from "./Home";
 export default function About() {
   const work = useLocation().pathname === "/experience";
@@ -13,7 +14,8 @@ export default function About() {
       {work ? (
         <>
           <h2>Zuci Systems</h2>
-          <small>Software Developer · Sep 2023 – Dec 2026</small>
+          <p>Internship · Nov 2022 – Jul 2023</p>
+          <small>Software Developer · Aug 2023 – Dec 2026</small>
           {projects
             .slice(0, 2)
             .reverse()
@@ -32,8 +34,7 @@ export default function About() {
         <>
           <p>
             I’m Rajkumar Selvaraj, a Java backend engineer based in Chennai,
-            India. I have over three years of experience in financial software
-            and enterprise modernization. I especially enjoy translating
+            India. My career started {careerDuration("2022-11")} ago, including my internship. My full-time career started {careerDuration("2023-08")} ago. My work has focused on financial software and enterprise modernization. I especially enjoy translating
             business rules into code that people can rely on.
           </p>
           <p>
