@@ -1,58 +1,33 @@
-const API_BASE_URL = "https://python-portfolio-kn9o.onrender.com/api";
-
-const handleResponse = async (response) => {
-  if (!response.ok) {
-    throw new Error(`API Error: ${response.statusText}`);
-  }
-  return response.json();
-};
-
-export const profileService = {
-  getSummary: async () => {
-    const response = await fetch(`${API_BASE_URL}/profile/summary`);
-    return handleResponse(response);
-  },
-  getAbout: async () => {
-    const response = await fetch(`${API_BASE_URL}/profile/about`);
-    return handleResponse(response);
-  }
-};
-
-export const skillService = {
-  getSkills: async () => {
-    const response = await fetch(`${API_BASE_URL}/skills`);
-    return handleResponse(response);
-  }
-};
-
-export const projectService = {
-  getProjects: async () => {
-    const response = await fetch(`${API_BASE_URL}/projects`);
-    return handleResponse(response);
-  }
-};
-
-export const contactService = {
-  submitForm: async (data) => {
-    const response = await fetch(`${API_BASE_URL}/contact`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data),
-    });
-    return handleResponse(response);
-  }
-};
-
-export const aiService = {
-  chat: async (message) => {
-    // Calling the backend API endpoint for AI chat
-    const response = await fetch(`${API_BASE_URL}/ai/chat`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message }),
-    });
-    const data = await handleResponse(response);
-    // Assuming backend returns { reply: "..." }
-    return data.reply;
-  }
-};
+const base = (
+  import.meta.env.VITE_API_BASE_URL ||
+  "https://python-portfolio-kn9o.onrender.com/api"
+).replace(/\/$/, "");
+async function post(
+  path: string,
+  data: object,
+): Promise<Record<string, unknown>> {
+  const res = await fetch(base + path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+    signal: AbortSignal.timeout(90000),
+  });
+  if (!res.ok) throw Error("Request failed");
+  const body: unknown = await res.json();
+  if (!body || typeof body !== "object" || Array.isArray(body))
+    throw Error("Invalid response");
+  return body as Record<string, unknown>;
+}
+export async function chat(message: string) {
+  const { reply } = await post("/ai/chat", { message });
+  if (typeof reply !== "string" || !reply.trim()) throw Error("Missing reply");
+  return reply;
+}
+export async function contact(data: {
+  name: string;
+  email: string;
+  message: string;
+}) {
+  if ((await post("/contact", data)).status !== "SUCCESS")
+    throw Error("Delivery unconfirmed");
+}

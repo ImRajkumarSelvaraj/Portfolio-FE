@@ -1,76 +1,30 @@
+# Rajkumar Selvaraj · Portfolio V2
 
-# Rajkumar.dev Portfolio - Frontend
+React, TypeScript, Vite, locally bundled Tailwind CSS and fonts. The hash routes preserve the original project links. The profile, résumé and case studies work independently of the API.
 
-A high-end, professional software developer portfolio built with **React 19**, **TypeScript**, and **Tailwind CSS**. This application is designed to function as the frontend layer of a two-tier architecture, fetching all content dynamically from a Spring Boot backend.
+## Local development
 
-## 🚀 Features
-- **Modern UI**: Dark-themed, minimal, and fully responsive.
-- **Dynamic Content**: Fetches profile, skills, and projects from REST APIs.
-- **AI Assistant**: Integrated chat interface connecting to a backend AI service.
-- **Type Safety**: Fully typed with TypeScript interfaces matching the backend contract.
-- **Performance**: Lightweight "No-Build" compatible architecture using ES modules.
+Use Node 22 and npm. Run `npm ci` then `npm run dev`. Open the URL printed by Vite, including /Portfolio-FE/.
 
-## 🛠️ Prerequisites
-- **Node.js**: v18.x or higher
-- **npm**: v9.x or higher
-- **Backend API**: The Spring Boot backend must be running at `http://localhost:8080`.
+- `npm run build` type-checks and builds dist.
+- `npx playwright install chromium` then `npm test` runs browser tests against dist with intercepted API calls. CHROME_BIN can point to an existing Chromium executable.
+- `npm run portable` builds portable/index.html with JavaScript, fonts and the PDF embedded. A browser may block API calls from local files. Test real services from an allowed HTTPS origin.
+- `npm run preview` serves the production build.
 
-## 📦 Dependencies
-The application uses the following core libraries:
-- `react` & `react-dom` (v19)
-- `react-router-dom` (v7) - For client-side navigation.
-- `@google/genai` - For AI integration (if used directly, otherwise handled by backend).
-- `tailwindcss` - For utility-first styling.
+## Public content
 
-## 📥 Installation
+Edit data/profile.ts and data/projects.json. Update the employment dates in components/About.tsx and the experience summary in components/Home.tsx when needed. The LinkedIn link stays hidden until profile.linkedin is populated. The public résumé omits private contact details and client names. Update resume.html and print it to data/resume.pdf using A4 with headers and footers turned off. Verify the mailbox, dates and role descriptions before release.
 
-1. **Clone the repository**:
-   ```bash
-   git clone <your-repo-url>
-   cd Rajkumar.dev-portfolio
-   ```
+## Services
 
-2. **Install dependencies**:
-   ```bash
-   npm install
-   ```
+Set VITE_API_BASE_URL in .env.local or as a GitHub Actions repository variable to override the existing Render endpoint in services/api.ts. Include the /api suffix. The backend must allow your frontend origin. Chat posts {message} to /ai/chat and reads {reply}. Contact posts {name,email,message} to /contact and expects {status:"SUCCESS"}. Keep provider credentials on the server. Never put them into Vite variables.
 
-## 🏃 Running the Application
+## Deployment
 
-### 1. Start the Frontend
-To start the development server with hot-reloading:
-```bash
-npm run dev
-```
-The application will be available at `http://localhost:5173`.
+The workflow runs checks for pull requests and deploys passing main builds using GitHub Pages. Before deploying select Settings → Pages → Build and deployment → Source → GitHub Actions. The default base path is /Portfolio-FE/. Change vite.config.ts and the Playwright base URL if renaming the repository.
 
-### 2. Verify Backend Connectivity
-Ensure your Spring Boot application is active. The frontend expects the following endpoints:
-- `GET /api/profile/summary`
-- `GET /api/profile/about`
-- `GET /api/skills`
-- `GET /api/projects`
-- `POST /api/ai/chat`
-- `POST /api/contact`
+## Editing case studies
 
-## 📂 Project Structure
-```text
-.
-├── components/          # UI Components (Navbar, Home, AIAssistant, etc.)
-├── services/            # API Service layer (Fetch calls)
-├── types.ts             # TypeScript Interfaces (API Models)
-├── App.tsx              # Main Router and Layout
-├── index.html           # Entry HTML with Tailwind CDN & Import Map
-├── index.tsx            # React Root Mounting
-└── package.json         # Build scripts and metadata
-```
+Edit data/projects.json, then build again. The second object (erp-modernization) and third object (portfolio-assistant) already have full detail pages. Keep id stable for existing bookmarks. Use overview for the preview card, problemStatement and solution for the case study, and arrays of strings for responsibilities, impact and techStack.backend. Optional githubUrl and demoUrl enable links. The first two entries are employment projects shown on Experience. The assistant gets answers from the backend and does not automatically ingest this JSON.
 
-## 🔧 Configuration
-The API Base URL is defined in `services/api.ts`:
-```typescript
-const API_BASE_URL = 'http://localhost:8080/api';
-```
-Change this constant if your backend is hosted on a different port or domain.
-
-## 📝 License
-MIT
+Chat and contact wait up to 90 seconds for a cold backend. Contact is never automatically resubmitted after a timeout.

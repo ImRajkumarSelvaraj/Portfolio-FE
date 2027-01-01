@@ -1,29 +1,35 @@
-
 {
-  "name": "Rajkumar.dev-portfolio",
+  "name": "rajkumar-portfolio",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
   "homepage": "https://imrajkumarselvaraj.github.io/Portfolio-FE",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
-    "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist -r https://x-access-token:${GITHUB_TOKEN}@github.com/rio-raj-006/Portfolio-FE.git"
-
+    "build": "tsc --noEmit && vite build",
+    "portable": "vite build --mode portable",
+    "test": "playwright test",
+    "preview": "vite preview"
   },
-    "dependencies": {
-    "@google/genai": "^1.34.0",
+  "dependencies": {
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@fontsource/ibm-plex-mono": "^6.0.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "lucide-react": "^1.98.0",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",
-    "react-router-dom": "^7.11.0"
+    "react-router-dom": "^7.11.0",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
-        "@types/react": "^19.0.0",
-        "@types/react-dom": "^19.0.0",
-        "@vitejs/plugin-react": "^5.1.2",
-        "gh-pages": "^6.3.0",
-        "typescript": "^5.7.0",
-        "vite": "^6.0.0"
-      }
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^5.1.2",
+    "prettier": "^3.10.3",
+    "typescript": "^5.7.0",
+    "vite": "^6.0.0",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
 }

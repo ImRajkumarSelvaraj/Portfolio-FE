@@ -1,18 +1,29 @@
-
-import React from 'react';
-
-const Footer = () => {
+import { profile as p } from "../data/profile";
+import { ArrowUpRight } from "lucide-react";
+export function Social() {
   return (
-    <footer className="py-10 text-center border-t border-zinc-900/50">
-      <div className="flex justify-center gap-6 mb-4">
-        <a href="#" className="text-zinc-500 hover:text-emerald-400 transition-colors">Github</a>
-        <a href="#" className="text-zinc-500 hover:text-emerald-400 transition-colors">LinkedIn</a>
-      </div>
-      <p className="text-xs text-zinc-600 font-mono">
-        Designed & Built by Rajkumar &copy; {new Date().getFullYear()}
-      </p>
+    <div className="links">
+      <a href={p.github}>
+        GitHub <ArrowUpRight />
+      </a>
+      {p.linkedin && (
+        <a href={p.linkedin}>
+          LinkedIn <ArrowUpRight />
+        </a>
+      )}
+      <a href={"mailto:" + p.email}>
+        Email <ArrowUpRight />
+      </a>
+    </div>
+  );
+}
+export default function Footer() {
+  return (
+    <footer className="wrap">
+      <span>
+        © {new Date().getFullYear()} {p.name}
+      </span>
+      <Social />
     </footer>
   );
-};
-
-export default Footer;
+}
