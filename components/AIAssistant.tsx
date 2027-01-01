@@ -1,8 +1,11 @@
+import { recruiterAnswers } from "../data/profile";
 import { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { chat } from "../services/api";
 export default function Assistant() {
-  const [messages, update] = useState<{ user: boolean; text: string }[]>([]),
+  const [messages, update] = useState<
+      { user: boolean; text: string; profile?: boolean }[]
+    >([]),
     [input, set] = useState(""),
     [busy, wait] = useState(false);
   const log = useRef<HTMLDivElement>(null);
@@ -12,8 +15,15 @@ export default function Assistant() {
   async function send(text: string) {
     if (busy || !text.trim()) return;
     update((old) => [...old, { user: true, text }]);
-    wait(true);
     set("");
+    if (Object.hasOwn(recruiterAnswers, text.trim())) {
+      update((old) => [
+        ...old,
+        { user: false, profile: true, text: recruiterAnswers[text.trim()] },
+      ]);
+      return;
+    }
+    wait(true);
     try {
       const reply = await chat(text);
       update((old) => [...old, { user: false, text: reply }]);
@@ -36,13 +46,15 @@ export default function Assistant() {
         Ask about my work<span>.</span>
       </h1>
       <p>
-        Replies are AI-generated. Check details against the case studies and
-        keep personal information out of chat.
+        Hiring questions have answers from my profile. Other replies are
+        AI-generated. Please keep personal information out of chat.
       </p>
       <div ref={log} role="log" className="log">
         {messages.map((m, i) => (
           <p className={m.user ? "user" : ""} key={i}>
-            <strong>{m.user ? "You" : "Assistant"}</strong>
+            <strong>
+              {m.user ? "You" : m.profile ? "Profile" : "Assistant"}
+            </strong>
             {m.text}
           </p>
         ))}
@@ -53,6 +65,7 @@ export default function Assistant() {
           {[
             "What did Rajkumar build in Fineract?",
             "What is his Java experience?",
+            ...Object.keys(recruiterAnswers),
           ].map((q) => (
             <button className="btn" key={q} onClick={() => send(q)}>
               {q}

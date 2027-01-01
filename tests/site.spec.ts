@@ -146,3 +146,47 @@ test("Case studies use local details and the live API response format", async ({
   await expect(page.getByRole("status")).toContainText("Message sent");
   expect(calls).toEqual(["/api/ai/chat", "/api/contact"]);
 });
+test("International preferences and private availability", async ({ page }) => {
+  for (const width of [360, 768, 1440]) {
+    await page.setViewportSize({ width, height: 850 });
+    await page.goto("./");
+    await expect(page.locator(".hero")).toContainText(
+      "employer visa sponsorship",
+    );
+    for (const region of ["Canada", "Australia", "India", "Europe"]) {
+      await page.getByRole("button", { name: region, exact: true }).click();
+      await expect(page.locator(".regions p")).toContainText(region);
+    }
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+    for (const route of ["about", "ai", "contact"]) {
+      await page.goto("./#/" + route);
+      await expect(page.locator("main h1")).toBeVisible();
+      await expect(page.locator("main")).not.toContainText(
+        /90 days|January 10|available immediately/i,
+      );
+    }
+  }
+});
+test("Recruiter answers work without the AI service", async ({ page }) => {
+  const calls: string[] = [];
+  await page.route("**/api/**", (r) => {
+    calls.push(r.request().url());
+    return r.abort();
+  });
+  await page.goto("./#/ai");
+  for (const [label, answer] of [
+    ["Where is Rajkumar open to relocating?", "Germany"],
+    ["Does he need visa sponsorship?", "requires employer visa sponsorship"],
+    ["Can he work remotely from India?", "Chennai"],
+    ["When can he join?", "discuss a start date"],
+    ["Which roles is Rajkumar looking for?", "Java backend"],
+    ["How has he worked with international clients?", "daily stand-ups"],
+  ]) {
+    await page.getByText(label, { exact: true }).click();
+    await expect(page.getByRole("log")).toContainText(answer);
+    await page.getByText("Clear chat").click();
+  }
+  expect(calls).toEqual([]);
+});

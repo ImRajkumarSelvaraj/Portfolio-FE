@@ -1,3 +1,4 @@
+import Opportunities, { Highlights } from "./Opportunities";
 import { Link } from "react-router-dom";
 import { ArrowRight, Download, MapPin } from "lucide-react";
 import Stack from "./Stack";
@@ -17,7 +18,7 @@ export default function Home() {
       <section className="hero">
         <div>
           <div className="eyebrow flex items-center gap-3">
-            <i /> Open to opportunities
+            <i /> Open to international opportunities
           </div>
           <h1>
             Rajkumar
@@ -26,14 +27,22 @@ export default function Home() {
           </h1>
           <h2>Java Backend Engineer</h2>
           <p>
-            I build lending platforms and modernize enterprise software. My work
-            spans bond calculations, ledger integrations and backend APIs.
+            I build financial software with Java, Spring Boot and Apache
+            Fineract. My work spans bond calculations, repayment schedules and
+            integrations with accounting systems.
+          </p>
+          <p className="mobility">
+            Open to permanent relocation worldwide and remote work from India.{" "}
+            {profile.sponsorship}
           </p>
           <div className="actions">
             <Link className="btn primary" to="/projects">
               View projects <ArrowRight size={18} />
             </Link>
             <Resume />
+            <Link to="/contact" className="accent hero-contact">
+              Contact me ↗
+            </Link>
           </div>
           <div className="meta">
             <MapPin size={15} />
@@ -42,7 +51,9 @@ export default function Home() {
         </div>
         <Stack />
       </section>
+      <Highlights />
       <Projects featured />
+      <Opportunities />
     </>
   );
 }

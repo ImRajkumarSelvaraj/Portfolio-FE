@@ -31,23 +31,48 @@ export default function About() {
       ) : (
         <>
           <p>
-            I'm Rajkumar, a Java backend engineer based in Chennai. I like
-            working on problems where a small change in a business rule can
-            affect thousands of calculations.
+            I’m Rajkumar Selvaraj, a Java backend engineer based in Chennai,
+            India. I have over three years of experience in financial software
+            and enterprise modernization. I especially enjoy translating
+            business rules into code that people can rely on.
           </p>
           <p>
-            At Zuci Systems I took an Apache Fineract proof of concept into
-            production with a small team. I built the bond module and worked on
-            the integrations that connect lending and accounting. More recently,
-            I investigated defects in an ERP system migrated from RPGLE to
-            Python.
+            One example is a bond that pays interest more often than it repays
+            principal. I extended Apache Fineract to handle those separate
+            schedules, then built the logic to recalculate payments after a
+            sale.
+          </p>
+          <h2>Working with international teams</h2>
+          <p>
+            I worked directly with international clients and technical leads to
+            clarify requirements, share progress in daily stand-ups and
+            investigate issues. On an ERP migration, I traced defects across API
+            responses, business rules and database views.
+          </p>
+          <h2>What I’m looking for</h2>
+          <p>
+            I’m looking for Java backend roles worldwide, especially in Germany
+            and other European countries, Canada and Australia. I’m open to
+            permanent relocation with employer visa sponsorship or remote work
+            from India.
+          </p>
+          <h2>Beyond engineering</h2>
+          <p>
+            In my spare time, I explore AI-assisted filmmaking and video
+            editing. I like experimenting with how a camera angle, a pause or a
+            cut changes a story. I also make short educational videos in Tamil.
           </p>
           <h2>Recognition</h2>
-          <p>
-            Oracle Certified Associate, Java SE 8 Programmer · 2024
-            <br />
-            Cynosure Sky Walker Award · Q4 2025
-          </p>
+          <div className="recognition">
+            <div>
+              <small>Certification · 2024</small>
+              <strong>Oracle Certified Associate, Java SE 8 Programmer</strong>
+            </div>
+            <div>
+              <small>Award · Q4 2025</small>
+              <strong>Cynosure Sky Walker Award</strong>
+            </div>
+          </div>
           <h2>Education</h2>
           <p>
             B.E. in Electronics and Communication Engineering

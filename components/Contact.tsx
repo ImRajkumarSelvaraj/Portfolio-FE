@@ -22,7 +22,9 @@ export default function Contact() {
         message: value("message"),
       });
       form.reset();
-      report("Message sent. Thank you!");
+      report(
+        "Message sent to the site log. Please email me directly for a reply.",
+      );
     } catch {
       report("Delivery could not be confirmed. Please email me directly.");
     } finally {
@@ -35,12 +37,20 @@ export default function Contact() {
       <h1 className="title">
         Get in touch<span>.</span>
       </h1>
-      <p>Open to Java backend and financial software opportunities.</p>
+      <p>
+        I’m open to Java backend roles worldwide, including remote work from
+        India. {profile.sponsorship} {profile.availability}
+      </p>
       <a className="accent" href={"mailto:" + profile.email}>
         {profile.email}
       </a>
       <Social />
       <form onSubmit={send}>
+        <p>
+          For hiring enquiries, please use the email link above. This form logs
+          submissions on the server and does not send email. Please leave out
+          confidential information.
+        </p>
         <label>
           Name
           <input required maxLength={100} autoComplete="name" name="name" />

@@ -1,0 +1,162 @@
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--line);
+}
+.highlights div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.highlights div + div {
+  border-left: 1px solid var(--line);
+  padding-left: clamp(14px, 3vw, 42px);
+}
+.highlights dd {
+  font-size: 35px;
+  font-weight: 750;
+  line-height: 1.1;
+  color: var(--mint);
+  letter-spacing: -0.04em;
+}
+.highlights dt {
+  font-size: 14px;
+  color: #bccacb;
+}
+.highlights + .page {
+  min-height: auto;
+  padding-bottom: 60px;
+}
+.opportunities {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  align-items: center;
+  gap: 5%;
+  padding: 64px 0 80px;
+  border-top: 1px solid var(--line);
+}
+.opportunities h2 {
+  font-size: clamp(32px, 3.6vw, 46px);
+  margin: 14px 0 22px;
+}
+.regions {
+  background: radial-gradient(ellipse at 50% 28%, #17312d, #0e191c 70%);
+  border: 1px solid #2a423e;
+  border-radius: 16px;
+  padding: 20px;
+}
+.places {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.places button {
+  border-radius: 8px;
+  border: 1px solid #304744;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 10px 15px;
+}
+.places button[aria-pressed="true"] {
+  color: var(--mint);
+  border-color: var(--mint);
+  background: #173831;
+}
+.regions p {
+  font-size: 15px;
+  color: #cbdbd8;
+  line-height: 1.6;
+  text-align: center;
+  margin: 15px auto 0;
+  min-height: 3.2em;
+  max-width: 440px;
+}
+.hero .mobility {
+  font-size: 14px;
+  margin: 16px 0 0;
+  color: #c1d4d2;
+  line-height: 1.65;
+}
+.hero .meta {
+  flex-wrap: wrap;
+}
+.hero .eyebrow {
+  line-height: 1.5;
+}
+.hero .eyebrow i {
+  flex-shrink: 0;
+}
+.recognition {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.recognition div {
+  padding: 20px;
+  border: 1px solid var(--line);
+  background: #10191c;
+  border-radius: 12px;
+}
+.recognition strong {
+  display: block;
+  line-height: 1.5;
+  margin-top: 8px;
+}
+@media (max-width: 950px) {
+  .opportunities {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .highlights {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 24px;
+  }
+  .highlights div:nth-child(3) {
+    padding: 0;
+    border: 0;
+  }
+}
+@media (max-width: 580px) {
+  .hero .eyebrow {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+  .highlights dt {
+    font-size: 13px;
+  }
+  .highlights dd {
+    font-size: 29px;
+  }
+  .regions {
+    padding: 14px 8px;
+  }
+  .places {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .regions p {
+    font-size: 14px;
+    min-height: 4.8em;
+  }
+  .recognition {
+    grid-template-columns: 1fr;
+  }
+  .opportunities {
+    padding: 42px 0 60px;
+  }
+}
+.hero-contact {
+  font-size: 14px;
+  font-weight: 700;
+  padding: 8px 0;
+}
+@media (max-width: 780px) {
+  .hero-contact {
+    grid-column: 1/-1;
+  }
+}

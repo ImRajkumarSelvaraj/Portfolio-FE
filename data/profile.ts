@@ -3,6 +3,8 @@ export const profile = {
   email: "contact@rajkumar.dev",
   linkedin: "",
   github: "https://github.com/ImRajkumarSelvaraj",
+  sponsorship: "I need employer visa sponsorship for relocation.",
+  availability: "I’m happy to discuss a start date directly.",
   location: "Chennai, India",
 };
 export const skills = {
@@ -30,4 +32,20 @@ export const skills = {
     "Google Cloud Run",
     "Nginx",
   ],
+};
+
+// Public recruiter answers remain available while the AI service starts up.
+export const recruiterAnswers: Record<string, string> = {
+  "Which roles is Rajkumar looking for?":
+    "Rajkumar is looking for Java backend engineering roles focused on Spring Boot, REST APIs and enterprise software.",
+  "Where is Rajkumar open to relocating?":
+    "Rajkumar is open to permanent relocation worldwide, especially to Germany and other European countries, Canada and Australia. He needs employer visa sponsorship for relocation.",
+  "Does he need visa sponsorship?":
+    "Yes. Rajkumar requires employer visa sponsorship for international relocation.",
+  "Can he work remotely from India?":
+    "Yes. Rajkumar is based in Chennai, India, and is open to remote Java backend roles with international teams.",
+  "When can he join?":
+    "Please contact Rajkumar directly to discuss a start date.",
+  "How has he worked with international clients?":
+    "Rajkumar worked directly with international clients and technical leads to clarify requirements, investigate defects and share progress in daily stand-ups.",
 };
