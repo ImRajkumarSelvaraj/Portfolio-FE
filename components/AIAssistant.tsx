@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { chat } from "../services/api";
 export default function Assistant() {
   const [messages, update] = useState<
-      { user: boolean; text: string; profile?: boolean }[]
+      { user: boolean; text: string; profile?: boolean; sources?: string[] }[]
     >([]),
     [input, set] = useState(""),
     [busy, wait] = useState(false);
@@ -26,8 +26,8 @@ export default function Assistant() {
     }
     wait(true);
     try {
-      const reply = await chat(text);
-      update((old) => [...old, { user: false, text: reply }]);
+      const { reply, sources } = await chat(text);
+      update((old) => [...old, { user: false, text: reply, sources }]);
     } catch {
       update((old) => [
         ...old,
@@ -48,7 +48,8 @@ export default function Assistant() {
       </h1>
       <p>
         Hiring questions have answers from my profile. Other replies are
-        AI-generated. Please keep personal information out of chat.
+        AI-generated using tool-based retrieval across modular profile topics.
+        Please keep personal information out of chat.
       </p>
       <div ref={log} role="log" className="log">
         {messages.map((m, i) => (
@@ -57,6 +58,11 @@ export default function Assistant() {
               {m.user ? "You" : m.profile ? "Profile" : "Assistant"}
             </strong>
             {m.text}
+            {m.sources && m.sources.length > 0 && (
+              <small className="sources">
+                Sources: {m.sources.join(" · ")}
+              </small>
+            )}
           </p>
         ))}
         {busy && <p>Thinking…</p>}

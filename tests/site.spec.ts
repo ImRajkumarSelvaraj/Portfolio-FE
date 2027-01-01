@@ -116,6 +116,7 @@ test("Case studies use local details and the live API response format", async ({
       json: {
         reply:
           "Rajkumar built core banking customizations and integrated a chatbot using Rasa with Apache Fineract.",
+        sources: ["Loan & Bond Management System"],
       },
     });
   });
@@ -140,6 +141,9 @@ test("Case studies use local details and the live API response format", async ({
   await page.getByText("What did Rajkumar build in Fineract?").click();
   await expect(page.getByRole("log")).toContainText(
     "core banking customizations",
+  );
+  await expect(page.getByRole("log")).toContainText(
+    "Sources: Loan & Bond Management System",
   );
   await page.goto("./#/contact");
   await page.getByLabel("Name", { exact: true }).fill("Test");

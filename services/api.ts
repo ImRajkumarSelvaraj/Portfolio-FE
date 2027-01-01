@@ -25,10 +25,18 @@ async function post(
     throw Error("Invalid response");
   return body as Record<string, unknown>;
 }
-export async function chat(message: string) {
-  const { reply } = await post(base + "/ai/chat", { message });
+export async function chat(
+  message: string,
+): Promise<{ reply: string; sources: string[] }> {
+  const result = await post(base + "/ai/chat", { message });
+  const { reply, sources } = result;
   if (typeof reply !== "string" || !reply.trim()) throw Error("Missing reply");
-  return reply;
+  return {
+    reply,
+    sources: Array.isArray(sources)
+      ? sources.filter((s): s is string => typeof s === "string" && !!s.trim())
+      : [],
+  };
 }
 export async function contact(data: {
   name: string;
