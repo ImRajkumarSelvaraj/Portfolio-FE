@@ -1,3 +1,10 @@
+export function careerDuration(start: string, now = new Date()): string {
+  const [year, month] = start.split("-").map(Number);
+  const months = Math.max(0, (now.getFullYear() - year) * 12 + now.getMonth() + 1 - month);
+  const y = Math.floor(months / 12), m = months % 12;
+  return [y ? `${y} year${y === 1 ? "" : "s"}` : "", m ? `${m} month${m === 1 ? "" : "s"}` : ""].filter(Boolean).join(", ") || "0 months";
+}
+
 export const profile = {
   name: "Rajkumar Selvaraj",
   email: "contact@rajkumar.dev",
