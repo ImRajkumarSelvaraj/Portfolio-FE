@@ -10,7 +10,7 @@ import {
   RotateCcw,
   Sparkles,
 } from "lucide-react";
-import { ApiError, chat } from "../services/api";
+import { ApiError, chat, type ChatHistoryTurn } from "../services/api";
 import MarkdownText from "./MarkdownText";
 import "./assistant.css";
 
@@ -22,19 +22,77 @@ interface ChatMessage {
   retryText?: string;
 }
 
+const HISTORY_KEY = "portfolio-chat-messages";
+const MAX_HISTORY_MESSAGES = 6;
+
 const AI_STARTERS = [
   "What did Rajkumar build in Fineract?",
   "What is his Java experience?",
 ];
 
+function readSavedMessages(): ChatMessage[] {
+  try {
+    const raw = window.sessionStorage.getItem(HISTORY_KEY);
+    if (!raw) return [];
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter(
+      (item): item is ChatMessage =>
+        !!item &&
+        typeof item === "object" &&
+        typeof (item as ChatMessage).user === "boolean" &&
+        typeof (item as ChatMessage).text === "string",
+    );
+  } catch {
+    return [];
+  }
+}
+
+function buildHistory(msgs: ChatMessage[]): ChatHistoryTurn[] {
+  const valid: ChatHistoryTurn[] = [];
+  for (const m of msgs) {
+    if (m.error) {
+      // Drop the failed user prompt immediately before this error bubble.
+      if (valid.length && valid[valid.length - 1].role === "user") {
+        valid.pop();
+      }
+      continue;
+    }
+    const trimmed = m.text.trim();
+    if (!trimmed) continue;
+    valid.push({ role: m.user ? "user" : "model", text: trimmed });
+  }
+  // Ensure history ends on a model reply (never a dangling unanswered prompt).
+  while (valid.length && valid[valid.length - 1].role === "user") {
+    valid.pop();
+  }
+  const sliced = valid.slice(-MAX_HISTORY_MESSAGES);
+  while (sliced.length && sliced[0].role !== "user") {
+    sliced.shift();
+  }
+  return sliced;
+}
+
 export default function Assistant() {
-  const [messages, update] = useState<ChatMessage[]>([]),
+  const [messages, update] = useState<ChatMessage[]>(readSavedMessages),
     [input, set] = useState(""),
     [busy, wait] = useState(false),
     [slowWait, setSlowWait] = useState(false),
     [copiedIndex, setCopiedIndex] = useState<number | null>(null);
   const viewport = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    try {
+      if (messages.length) {
+        window.sessionStorage.setItem(HISTORY_KEY, JSON.stringify(messages));
+      } else {
+        window.sessionStorage.removeItem(HISTORY_KEY);
+      }
+    } catch {
+      // sessionStorage may be unavailable in private or restricted contexts.
+    }
+  }, [messages]);
 
   useEffect(() => {
     if (viewport.current && (messages.length > 0 || busy)) {
@@ -54,6 +112,10 @@ export default function Assistant() {
   async function send(text: string, retryIndex?: number) {
     const trimmed = text.trim();
     if (busy || !trimmed) return;
+    const historySource =
+      retryIndex !== undefined ? messages.slice(0, retryIndex) : messages;
+    const history = buildHistory(historySource);
+
     if (retryIndex !== undefined) {
       update((old) => old.filter((_, idx) => idx !== retryIndex));
     } else {
@@ -70,7 +132,7 @@ export default function Assistant() {
     }
     wait(true);
     try {
-      const { reply } = await chat(text);
+      const { reply } = await chat(text, history);
       update((old) => [...old, { user: false, text: reply }]);
     } catch (err) {
       const isRateLimited = err instanceof ApiError && err.status === 429;
@@ -107,6 +169,11 @@ export default function Assistant() {
     update([]);
     set("");
     setCopiedIndex(null);
+    try {
+      window.sessionStorage.removeItem(HISTORY_KEY);
+    } catch {
+      // Ignore storage errors.
+    }
     inputRef.current?.focus();
   }
 

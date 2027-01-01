@@ -438,3 +438,95 @@ test("Floating bot widget shows home popup, docks on scroll, dismisses, and hide
   await expect(page.locator("main")).not.toContainText(/gemini/i);
   await expect(page.locator(".chat-widget")).toHaveCount(0);
 });
+
+test("Chat sends last 6 turns including instant answers, persists in tab, and resets on clear", async ({
+  page,
+}) => {
+  const payloads: Array<{
+    message: string;
+    history?: Array<{ role: string; text: string }>;
+  }> = [];
+  let failNext = false;
+
+  await page.route("**/api/ai/chat", async (r) => {
+    const body = r.request().postDataJSON();
+    payloads.push(body);
+    if (failNext) {
+      failNext = false;
+      return r.abort();
+    }
+    return r.fulfill({ json: { reply: `AI reply to: ${body.message}` } });
+  });
+
+  await page.goto("./#/ai");
+  // Instant Q&A should be included in follow-up history
+  await page
+    .getByRole("button", { name: "Where is Rajkumar open to relocating?" })
+    .click();
+  await expect(page.getByRole("log")).toContainText("Germany");
+  expect(payloads).toEqual([]);
+
+  await page.getByLabel("Your question").fill("Which of those is best?");
+  await page.getByText("Send", { exact: true }).click();
+  await expect(page.getByRole("log")).toContainText(
+    "AI reply to: Which of those is best?",
+  );
+  expect(payloads[0]).toMatchObject({
+    message: "Which of those is best?",
+    history: [
+      { role: "user", text: "Where is Rajkumar open to relocating?" },
+      { role: "model", text: expect.stringContaining("Germany") },
+    ],
+  });
+
+  // Persist across route navigation and tab reload
+  await page.goto("./#/projects");
+  await page.goto("./#/ai");
+  await expect(page.getByRole("log")).toContainText(
+    "AI reply to: Which of those is best?",
+  );
+  await page.reload();
+  await expect(page.getByRole("log")).toContainText(
+    "AI reply to: Which of those is best?",
+  );
+
+  // Add more exchanges so history exceeds 6 messages and check cap
+  await page.getByLabel("Your question").fill("Q3");
+  await page.getByText("Send", { exact: true }).click();
+  await expect(page.getByRole("log")).toContainText("AI reply to: Q3");
+
+  await page.getByLabel("Your question").fill("Q4");
+  await page.getByText("Send", { exact: true }).click();
+  await expect(page.getByRole("log")).toContainText("AI reply to: Q4");
+
+  // Trigger a failed request and confirm it is omitted from the next turn's history
+  failNext = true;
+  await page.getByLabel("Your question").fill("Failed question");
+  await page.getByText("Send", { exact: true }).click();
+  await expect(page.getByRole("log")).toContainText("couldn’t");
+
+  await page.getByLabel("Your question").fill("Q5");
+  await page.getByText("Send", { exact: true }).click();
+  await expect(page.getByRole("log")).toContainText("AI reply to: Q5");
+
+  const lastPayload = payloads[payloads.length - 1];
+  expect(lastPayload.message).toBe("Q5");
+  expect(lastPayload.history).toHaveLength(6);
+  expect(lastPayload.history).toEqual([
+    { role: "user", text: "Which of those is best?" },
+    { role: "model", text: "AI reply to: Which of those is best?" },
+    { role: "user", text: "Q3" },
+    { role: "model", text: "AI reply to: Q3" },
+    { role: "user", text: "Q4" },
+    { role: "model", text: "AI reply to: Q4" },
+  ]);
+
+  // Clear chat removes saved history
+  await page.getByText("Clear chat").click();
+  await page.reload();
+  await expect(page.getByRole("log")).toBeEmpty();
+  await page.getByLabel("Your question").fill("Fresh start");
+  await page.getByText("Send", { exact: true }).click();
+  await expect(page.getByRole("log")).toContainText("AI reply to: Fresh start");
+  expect(payloads[payloads.length - 1]).toEqual({ message: "Fresh start" });
+});

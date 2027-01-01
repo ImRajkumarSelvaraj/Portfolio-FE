@@ -33,10 +33,16 @@ async function post(
     throw new ApiError("Invalid response");
   return body as Record<string, unknown>;
 }
+export interface ChatHistoryTurn {
+  role: "user" | "model";
+  text: string;
+}
 export async function chat(
   message: string,
+  history: ChatHistoryTurn[] = [],
 ): Promise<{ reply: string; sources: string[] }> {
-  const result = await post(base + "/ai/chat", { message });
+  const payload = history.length ? { message, history } : { message };
+  const result = await post(base + "/ai/chat", payload);
   const { reply, sources } = result;
   if (typeof reply !== "string" || !reply.trim()) throw Error("Missing reply");
   return {
