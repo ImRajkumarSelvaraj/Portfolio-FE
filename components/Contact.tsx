@@ -44,7 +44,7 @@ export default function Contact() {
       <a className="accent" href={"mailto:" + profile.email}>
         {profile.email}
       </a>
-      <Social />
+      <Social showEmail={false} />
       <form onSubmit={send}>
         <p>
           For hiring enquiries, please use the email link above. This form logs

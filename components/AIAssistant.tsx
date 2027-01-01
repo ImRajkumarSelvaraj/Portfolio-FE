@@ -33,7 +33,7 @@ export default function Assistant() {
         ...old,
         {
           user: false,
-          text: "I couldn’t get a reply. You can still browse the projects below or try again.",
+          text: "I couldn’t get a reply. You can still explore my projects using the link below or try again.",
         },
       ]);
     } finally {

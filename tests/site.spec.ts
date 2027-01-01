@@ -289,6 +289,10 @@ test("UI renders dynamic career durations, confirmed dates, and local recruiter 
   await page.goto("./#/about");
   await expect(page.locator("main")).toContainText("4 years, 2 months ago");
   await expect(page.locator("main")).toContainText("3 years, 5 months ago");
+  await expect(page.locator("main")).toContainText(
+    "Outside my professional responsibilities, I explore emerging technologies, AI-driven innovation, digital content creation, and visual storytelling.",
+  );
+  await expect(page.locator("main")).not.toContainText("camera angle");
 
   await page.goto("./#/experience");
   await expect(page.locator("main")).toContainText("Zuci Systems");
@@ -298,7 +302,22 @@ test("UI renders dynamic career durations, confirmed dates, and local recruiter 
   await expect(page.locator("main")).toContainText(
     "Software Developer · Aug 2023 – Dec 2026",
   );
+  await expect(page.locator("main small")).toHaveCount(4);
   await expect(page.locator("main")).toContainText("Aug 2023 – Apr 2026");
+
+  await page.goto("./#/projects");
+  await expect(page.locator("main h1")).toHaveCount(1);
+  await expect(page.locator("main .card h2")).toHaveCount(3);
+
+  await page.goto("./#/skills");
+  await expect(page.locator("main h1")).toHaveCount(1);
+  await expect(page.locator("main .entry h2")).toHaveCount(4);
+
+  await page.goto("./#/projects/portfolio-assistant");
+  await expect(page.getByRole("link", { name: "GitHub ↗" })).toHaveAttribute(
+    "target",
+    "_blank",
+  );
 
   await page.goto("./#/ai");
   await page

@@ -97,7 +97,12 @@ export default function ProjectDetails() {
           </ul>
           <div className="actions">
             {p.githubUrl && (
-              <a className="btn" href={p.githubUrl}>
+              <a
+                className="btn"
+                href={p.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 GitHub ↗
               </a>
             )}

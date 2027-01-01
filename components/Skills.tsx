@@ -10,7 +10,7 @@ export default function Skills() {
       </h1>
       {Object.entries(skills).map(([name, items]) => (
         <div className="entry" key={name}>
-          <h3>{name}</h3>
+          <h2>{name}</h2>
           <Tags items={items} />
         </div>
       ))}

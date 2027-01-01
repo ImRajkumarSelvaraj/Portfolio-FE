@@ -47,9 +47,13 @@ export default function Home() {
             </Link>
           </div>
           <div className="meta">
-            <MapPin size={15} />
-            {profile.location} <b />{" "}
-            {careerDuration(CAREER_DATES.careerStart, now)} since career start
+            <span className="meta-item">
+              <MapPin size={15} /> {profile.location}
+            </span>
+            <b aria-hidden="true" />
+            <span>
+              {careerDuration(CAREER_DATES.careerStart, now)} since career start
+            </span>
           </div>
         </div>
         <Stack />

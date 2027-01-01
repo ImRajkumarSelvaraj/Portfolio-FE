@@ -14,6 +14,7 @@ export function Tags({ items }: { items: string[] }) {
 }
 export default function Projects({ featured = false }: { featured?: boolean }) {
   const Heading = featured ? "h2" : "h1";
+  const CardHeading = featured ? "h3" : "h2";
   return (
     <section className="page">
       <div className="eyebrow">01 / Portfolio</div>
@@ -31,7 +32,7 @@ export default function Projects({ featured = false }: { featured?: boolean }) {
                 <ArrowUpRight />
               </div>
               <small>{p.domain}</small>
-              <h3>{p.title}</h3>
+              <CardHeading>{p.title}</CardHeading>
               <p>{p.overview}</p>
               <Tags items={p.techStack.backend} />
             </Link>

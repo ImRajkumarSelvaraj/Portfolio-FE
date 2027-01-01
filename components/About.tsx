@@ -16,8 +16,12 @@ export default function About() {
       {work ? (
         <>
           <h2>Zuci Systems</h2>
-          <p>Internship · Nov 2022 – Jul 2023</p>
-          <small>Software Developer · Aug 2023 – Dec 2026</small>
+          <small style={{ display: "block" }}>
+            Internship · Nov 2022 – Jul 2023
+          </small>
+          <small style={{ display: "block", marginTop: 6 }}>
+            Software Developer · Aug 2023 – Dec 2026
+          </small>
           {projects
             .slice(0, 2)
             .reverse()
@@ -66,9 +70,12 @@ export default function About() {
           </p>
           <h2>Beyond engineering</h2>
           <p>
-            In my spare time, I explore AI-assisted filmmaking and video
-            editing. I like experimenting with how a camera angle, a pause or a
-            cut changes a story. I also make short educational videos in Tamil.
+            Outside my professional responsibilities, I explore emerging
+            technologies, AI-driven innovation, digital content creation, and
+            visual storytelling. I am particularly interested in the
+            intersection of technology and creativity, exploring how modern
+            tools can enhance productivity, simplify workflows, and bring
+            innovative ideas to life.
           </p>
           <h2>Recognition</h2>
           <div className="recognition">
