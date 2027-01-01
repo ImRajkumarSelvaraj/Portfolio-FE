@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Download, MapPin } from "lucide-react";
 import Stack from "./Stack";
 import Projects from "./Projects";
-import { profile } from "../data/profile";
+import { careerDuration, profile } from "../data/profile";
 import pdf from "../data/resume.pdf?url";
 export function Resume() {
   return (
@@ -46,7 +46,7 @@ export default function Home() {
           </div>
           <div className="meta">
             <MapPin size={15} />
-            {profile.location} <b /> 3+ years of experience
+            {profile.location} <b /> {careerDuration("2022-11")} since career start
           </div>
         </div>
         <Stack />
