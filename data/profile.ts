@@ -64,7 +64,7 @@ export function careerYearsBadge(start: string, now = new Date()): string {
 
 export const profile = {
   name: "Rajkumar Selvaraj",
-  email: "contact@rajkumar.dev",
+  email: "rajvdm992@gmail.com",
   linkedin: "",
   github: "https://github.com/ImRajkumarSelvaraj",
   sponsorship: "I need employer visa sponsorship for relocation.",
