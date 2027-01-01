@@ -1,8 +1,12 @@
+import LoanFlow from "./LoanFlow";
 import { Link, useParams } from "react-router-dom";
 import { projects, Tags } from "./Projects";
 export default function ProjectDetails() {
   const { id } = useParams();
   const p = projects.find((item) => item.id === id);
+  const showFlow =
+    p?.id === "loan-bond-management-system" &&
+    p.architecture?.components.length === 4;
   return (
     <article className="page narrow">
       <Link className="accent" to="/projects">
@@ -18,15 +22,34 @@ export default function ProjectDetails() {
           </small>
           <p>{p.overview}</p>
           <Tags items={Object.values(p.techStack).flat()} />
+          {showFlow && (
+            <button
+              className="accent"
+              style={{ marginTop: 20 }}
+              onClick={() => {
+                const title = document.getElementById("system-flow");
+                title?.focus({ preventScroll: true });
+                title?.scrollIntoView({ block: "start" });
+              }}
+            >
+              View system flow ↓
+            </button>
+          )}
           <h2>Challenge</h2>
           <p>{p.problemStatement}</p>
           <h2>Approach</h2>
           <p>{p.solution}</p>
           {p.architecture && (
             <>
-              <h2>System architecture</h2>
+              <h2 id="system-flow" tabIndex={-1}>
+                System architecture
+              </h2>
               <p>{p.architecture.description}</p>
-              <Tags items={p.architecture.components} />
+              {showFlow ? (
+                <LoanFlow systems={p.architecture.components} />
+              ) : (
+                <Tags items={p.architecture.components} />
+              )}
             </>
           )}
           {p.keyFeatures && (

@@ -1,0 +1,130 @@
+.loan-flow {
+  --wire: #63c9ac;
+  margin: 26px 0 32px;
+  padding: clamp(16px, 4vw, 38px) clamp(10px, 3vw, 28px) 20px;
+  text-align: center;
+  border: 1px solid #28443e;
+  border-radius: 18px;
+  background:
+    radial-gradient(#24413c77 1px, transparent 1px) 0 0/17px 17px,
+    #0d1719;
+}
+.flow-node {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+  margin: auto;
+  max-width: 310px;
+  padding: 16px 12px;
+  border: 1px solid #365450;
+  background: #142427;
+  border-radius: 12px;
+  font-size: clamp(14px, 2vw, 17px);
+  line-height: 1.4;
+  font-weight: 700;
+  text-wrap: balance;
+}
+.flow-node svg {
+  color: var(--mint);
+  width: 25px;
+  height: 25px;
+}
+.flow-core {
+  background: #10382f;
+  border-color: var(--mint);
+  box-shadow: 0 0 28px #51e3bb16;
+  max-width: 350px;
+}
+.flow-input,
+.flow-fork {
+  position: relative;
+  height: 62px;
+}
+.flow-input:before,
+.flow-fork:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 100%;
+  border-left: 2px solid var(--wire);
+  transform: translateX(-1px);
+}
+.flow-input:after,
+.flow-fork div:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  border: 6px solid transparent;
+  border-top: 9px solid var(--wire);
+  border-bottom: 0;
+  transform: translateX(-50%);
+}
+.loan-flow span {
+  color: var(--mint);
+  font:
+    clamp(11px, 1.6vw, 13px)/1.4 Mono,
+    monospace;
+}
+.flow-input span {
+  position: absolute;
+  left: calc(50% + 12px);
+  top: 34%;
+}
+.flow-fork:before {
+  height: 42%;
+}
+.flow-fork div {
+  position: absolute;
+  top: 42%;
+  bottom: 0;
+  width: 25%;
+  left: 25%;
+  border-top: 2px solid var(--wire);
+  border-left: 2px solid var(--wire);
+  border-radius: 12px 0 0 0;
+}
+.flow-fork div:after {
+  left: -1px;
+}
+.flow-fork div + div {
+  left: 50%;
+  transform: scaleX(-1);
+}
+.flow-targets {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+.flow-targets > div {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 8px;
+  padding: 6px 4% 0;
+}
+.flow-targets .flow-node {
+  height: 100%;
+  width: 100%;
+  padding-inline: 6px;
+}
+.loan-flow figcaption {
+  font-size: 13px;
+  color: #b4c9c5;
+  line-height: 1.6;
+  margin: 22px auto 0;
+  max-width: 490px;
+}
+@media (max-width: 420px) {
+  .flow-targets > div {
+    padding-inline: 3%;
+    grid-template-rows: 32px 1fr;
+  }
+  .flow-targets span {
+    align-self: center;
+  }
+  .flow-targets .flow-node {
+    font-size: 13px;
+  }
+}

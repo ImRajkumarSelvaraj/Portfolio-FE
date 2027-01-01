@@ -23,6 +23,16 @@ for (const width of [360, 768, 1440]) {
       await page.goto("./#/" + hash);
       await expect(page.locator("main h1")).toBeVisible();
       await expect(page.locator("main h1")).not.toContainText("not found");
+      if (hash === "projects/loan-bond-management-system") {
+        await page.getByRole("button", { name: /View system flow/ }).click();
+        const diagram = page.getByRole("figure", {
+          name: "Loan and bond system flow",
+        });
+        await expect(diagram).toBeInViewport();
+        await expect(diagram.locator(".flow-node")).toHaveCount(4);
+        await expect(diagram.locator(".flow-fork div")).toHaveCount(2);
+        await expect(diagram).toContainText("Apache Fineract");
+      }
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
       ).toBeLessThanOrEqual(width);
