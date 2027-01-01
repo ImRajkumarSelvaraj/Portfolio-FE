@@ -1,10 +1,9 @@
 import { getRecruiterAnswer, recruiterQuestions } from "../data/profile";
-import { useState, useRef, useEffect, Fragment } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowUp,
   Bot,
-  BookOpen,
   Check,
   Copy,
   FileText,
@@ -20,7 +19,6 @@ interface ChatMessage {
   text: string;
   profile?: boolean;
   error?: boolean;
-  sources?: string[];
 }
 
 const AI_STARTERS = [
@@ -57,8 +55,8 @@ export default function Assistant() {
     }
     wait(true);
     try {
-      const { reply, sources } = await chat(text);
-      update((old) => [...old, { user: false, text: reply, sources }]);
+      const { reply } = await chat(text);
+      update((old) => [...old, { user: false, text: reply }]);
     } catch {
       update((old) => [
         ...old,
@@ -238,22 +236,6 @@ export default function Assistant() {
                         )}
                       </div>
                       <MarkdownText text={m.text} />
-                      {m.sources && m.sources.length > 0 && (
-                        <div className="chat-sources">
-                          <span className="chat-sources-label">
-                            <BookOpen size={12} aria-hidden="true" />
-                            Sources:{" "}
-                          </span>
-                          {m.sources.map((src, idx) => (
-                            <Fragment key={src}>
-                              {idx > 0 && (
-                                <span className="sr-only"> · </span>
-                              )}
-                              <span className="source-chip">{src}</span>
-                            </Fragment>
-                          ))}
-                        </div>
-                      )}
                     </>
                   )}
                 </div>

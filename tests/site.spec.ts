@@ -150,7 +150,8 @@ test("Case studies use local details and the live API response format", async ({
   );
   await expect(log.locator("a[href^='javascript:']")).toHaveCount(0);
   await expect(log.getByRole("button", { name: "Copy reply" })).toBeVisible();
-  await expect(log).toContainText("Sources: Loan & Bond Management System");
+  await expect(log).not.toContainText("Sources:");
+  await expect(log).not.toContainText("Loan & Bond Management System");
   await page.goto("./#/contact");
   await page.getByLabel("Name", { exact: true }).fill("Test");
   await page.getByLabel("Email", { exact: true }).fill("test@example.com");
