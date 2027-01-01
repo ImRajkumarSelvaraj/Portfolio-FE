@@ -15,7 +15,11 @@ export interface Project {
     integration?: string[];
     tools?: string[];
   };
-  architecture?: { description: string; components: string[] };
+  architecture?: {
+    description: string;
+    components: string[];
+    changes?: string[][];
+  };
   keyFeatures?: string[];
   githubUrl?: string | null;
   demoUrl?: string | null;

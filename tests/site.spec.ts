@@ -30,7 +30,31 @@ for (const width of [360, 768, 1440]) {
         });
         await expect(diagram).toBeInViewport();
         await expect(diagram.locator(".flow-node")).toHaveCount(4);
-        await expect(diagram.locator(".flow-fork div")).toHaveCount(2);
+        await expect(
+          diagram.locator(".flow-sources .flow-transfer"),
+        ).toHaveCount(2);
+        await expect(diagram.locator(".flow-sources")).toContainText(
+          "External Investment Platform",
+        );
+        await expect(diagram.locator(".flow-output")).toContainText(
+          "General Ledger",
+        );
+        await diagram.getByRole("button", { name: "Bond sale" }).click();
+        await expect(diagram.locator(".flow-sources .lit")).toContainText(
+          "External Investment Platform",
+        );
+        await expect(diagram.locator("figcaption")).toContainText(
+          "No data flows back",
+        );
+        await diagram.getByRole("button", { name: "Accounting" }).click();
+        await expect(diagram.locator(".flow-output.lit")).toContainText(
+          "Scheduled job",
+        );
+        await diagram.getByRole("button", { name: "Origination" }).click();
+        await expect(diagram.locator(".flow-sources .lit")).toContainText(
+          "Loan Origination System",
+        );
+        await diagram.getByRole("button", { name: "Overview" }).click();
         await expect(diagram).toContainText("Apache Fineract");
       }
       expect(

@@ -52,6 +52,27 @@ export default function ProjectDetails() {
               )}
             </>
           )}
+          {p.architecture?.changes && (
+            <>
+              <h2 id="workflow-changes">What changed</h2>
+              <table className="flow-table" aria-labelledby="workflow-changes">
+                <thead>
+                  <tr>
+                    <th scope="col">Before</th>
+                    <th scope="col">With Fineract</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {p.architecture.changes.map(([before, after]) => (
+                    <tr key={before}>
+                      <td>{before}</td>
+                      <td>{after}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </>
+          )}
           {p.keyFeatures && (
             <details>
               <summary>Core features</summary>

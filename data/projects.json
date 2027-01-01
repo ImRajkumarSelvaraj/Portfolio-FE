@@ -6,8 +6,8 @@
     "projectType": "Enterprise System",
     "duration": "Sep 2023 – Apr 2026",
     "overview": "I built the bond module for an Apache Fineract platform, from interest calculations to repayment schedules and automated sales.",
-    "problemStatement": "The organization relied on multiple independent systems for loan origination, accounting, and investment tracking. Repayment schedules and accounting entries were handled manually, leading to operational inefficiencies and data inconsistencies.",
-    "solution": "Implemented a centralized Loan and Bond Management System using Apache Fineract as the core engine. The system automated repayment schedules, generated accounting entries, and synchronized data with external systems using APIs and scheduled jobs.",
+    "problemStatement": "Teams tracked loans and bonds in spreadsheets. After a bond sale, staff had to update the account, recalculate the schedule and create accounting entries by hand.",
+    "solution": "I built a bond module in Apache Fineract to manage the account lifecycle alongside loans. The module supports different payment frequencies for principal and interest and recalculates schedules after sales and floating rate changes.",
     "keyFeatures": [
       "Loan and bond lifecycle management",
       "Automated repayment schedule generation",
@@ -20,17 +20,32 @@
     "responsibilities": [
       "Built the first proof of concept and helped a team of 3–4 developers take the platform into production.",
       "Extended the loan engine so principal and interest could follow independent payment schedules.",
-      "Recalculated schedules following bond sales and floating rate changes.",
+      "Implemented floating interest rates and automatic schedule recalculation after bond sales.",
       "Integrated four financial systems through REST APIs and scheduled jobs.",
-      "Added audit tracking for loan and bond records and investigated production discrepancies."
+      "Added audit tracking for loan and bond records and investigated production discrepancies.",
+      "Customized charges and fees and configured the Fineract frontend and backend."
     ],
     "architecture": {
-      "description": "The system integrates a Loan Origination System, a centralized Loan Management System, and an Accounting system through REST APIs and scheduled jobs.",
+      "description": "Two systems send data into Fineract. The investment platform integration is strictly one-way. Select a workflow to follow the data.",
       "components": [
         "Loan Origination System",
         "Loan & Bond Management System (Apache Fineract)",
-        "Accounting / General Ledger System",
+        "General Ledger",
         "External Investment Platform"
+      ],
+      "changes": [
+        [
+          "Teams updated loan and bond spreadsheets.",
+          "Fineract manages both account types in one place."
+        ],
+        [
+          "Staff manually recalculated schedules after a sale.",
+          "An inbound sale triggers automatic recalculation."
+        ],
+        [
+          "Staff created accounting entries manually.",
+          "Fineract generates entries and a scheduled job posts them to the ledger."
+        ]
       ]
     },
     "techStack": {
