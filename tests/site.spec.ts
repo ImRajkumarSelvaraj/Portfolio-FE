@@ -115,7 +115,7 @@ test("Case studies use local details and the live API response format", async ({
     return r.fulfill({
       json: {
         reply:
-          "Rajkumar built core banking customizations and integrated a chatbot using Rasa with Apache Fineract.",
+          "Rajkumar built core banking customizations and integrated a chatbot using Rasa with Apache Fineract.\n\n- **Bond module**: Built `loan-bond-management-system` end to end.\n- See [GitHub](https://github.com/ImRajkumarSelvaraj) or [unsafe](javascript:alert(1)).",
         sources: ["Loan & Bond Management System"],
       },
     });
@@ -139,12 +139,18 @@ test("Case studies use local details and the live API response format", async ({
   await page.getByText("Try the assistant").click();
   expect(calls).toEqual([]);
   await page.getByText("What did Rajkumar build in Fineract?").click();
-  await expect(page.getByRole("log")).toContainText(
-    "core banking customizations",
+  const log = page.getByRole("log");
+  await expect(log).toContainText("core banking customizations");
+  await expect(log).not.toContainText("**Bond module**");
+  await expect(log.locator("ul li strong", { hasText: "Bond module" })).toBeVisible();
+  await expect(log.locator("code", { hasText: "loan-bond-management-system" })).toBeVisible();
+  await expect(log.locator("a", { hasText: "GitHub" })).toHaveAttribute(
+    "target",
+    "_blank",
   );
-  await expect(page.getByRole("log")).toContainText(
-    "Sources: Loan & Bond Management System",
-  );
+  await expect(log.locator("a[href^='javascript:']")).toHaveCount(0);
+  await expect(log.getByRole("button", { name: "Copy reply" })).toBeVisible();
+  await expect(log).toContainText("Sources: Loan & Bond Management System");
   await page.goto("./#/contact");
   await page.getByLabel("Name", { exact: true }).fill("Test");
   await page.getByLabel("Email", { exact: true }).fill("test@example.com");
