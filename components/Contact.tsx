@@ -11,8 +11,8 @@ export default function Contact() {
     const form = e.currentTarget,
       data = new FormData(form);
     const value = (k: string) => String(data.get(k) || "").trim();
-    if (!value("name") || !value("message"))
-      return report("Please enter your name and a message.");
+    if (!value("name") || !value("email") || !value("message"))
+      return report("Please enter your name, email, and a message.");
     set(true);
     report("");
     try {
@@ -20,13 +20,16 @@ export default function Contact() {
         name: value("name"),
         email: value("email"),
         message: value("message"),
+        ...(value("_gotcha") ? { _gotcha: value("_gotcha") } : {}),
       });
       form.reset();
       report(
-        "Message sent to the site log. Please email me directly for a reply.",
+        "Message sent! Thanks for reaching out — I’ll reply to your email soon.",
       );
     } catch {
-      report("Delivery could not be confirmed. Please email me directly.");
+      report(
+        "Delivery could not be confirmed. Please try again or email me directly.",
+      );
     } finally {
       set(false);
     }
@@ -47,10 +50,17 @@ export default function Contact() {
       <Social showEmail={false} />
       <form onSubmit={send}>
         <p>
-          For hiring enquiries, please use the email link above. This form logs
-          submissions on the server and does not send email. Please leave out
-          confidential information.
+          Send a message using the form below or email me directly. Messages are
+          delivered to my inbox. Please leave out confidential information.
         </p>
+        <input
+          type="text"
+          name="_gotcha"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          style={{ display: "none" }}
+        />
         <label>
           Name
           <input required maxLength={100} autoComplete="name" name="name" />

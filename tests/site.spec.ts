@@ -76,12 +76,11 @@ test("Chat and contact handle errors and successes", async ({ page }) => {
   let ok = false;
   await page.route("**/api/**", (r) =>
     ok
-      ? r.fulfill({
-          json: r.request().url().endsWith("chat")
-            ? { reply: "Test answer" }
-            : { status: "SUCCESS" },
-        })
+      ? r.fulfill({ json: { reply: "Test answer" } })
       : r.abort(),
+  );
+  await page.route("https://formspree.io/f/**", (r) =>
+    ok ? r.fulfill({ json: { ok: true } }) : r.abort(),
   );
   await page.goto("./#/ai");
   await page.getByText("What did Rajkumar build in Fineract?").click();
@@ -101,7 +100,7 @@ test("Chat and contact handle errors and successes", async ({ page }) => {
   await expect(page.getByRole("status")).toContainText("could not");
   ok = true;
   await page.getByText("Send message").click();
-  await expect(page.getByRole("status")).toContainText("Message sent");
+  await expect(page.getByRole("status")).toContainText("Message sent!");
 });
 test("Case studies use local details and the live API response format", async ({
   page,
@@ -111,26 +110,24 @@ test("Case studies use local details and the live API response format", async ({
     const path = new URL(r.request().url()).pathname;
     calls.push(path);
     const data = r.request().postDataJSON();
-    if (path === "/api/ai/chat") {
-      expect(data).toEqual({ message: "What did Rajkumar build in Fineract?" });
-      return r.fulfill({
-        json: {
-          reply:
-            "Rajkumar built core banking customizations and integrated a chatbot using Rasa with Apache Fineract.",
-        },
-      });
-    }
-    expect(data).toEqual({
+    expect(path).toBe("/api/ai/chat");
+    expect(data).toEqual({ message: "What did Rajkumar build in Fineract?" });
+    return r.fulfill({
+      json: {
+        reply:
+          "Rajkumar built core banking customizations and integrated a chatbot using Rasa with Apache Fineract.",
+      },
+    });
+  });
+  await page.route("https://formspree.io/f/**", async (r) => {
+    calls.push(new URL(r.request().url()).origin + new URL(r.request().url()).pathname);
+    expect(r.request().headers()["accept"]).toBe("application/json");
+    expect(r.request().postDataJSON()).toEqual({
       name: "Test",
       email: "test@example.com",
       message: "Demo",
     });
-    return r.fulfill({
-      json: {
-        message: "Thank you for reaching out. I will get back to you soon.",
-        status: "SUCCESS",
-      },
-    });
+    return r.fulfill({ json: { ok: true } });
   });
   await page.goto("./#/projects");
   await page.getByText("ERP Modernization", { exact: true }).click();
@@ -149,8 +146,11 @@ test("Case studies use local details and the live API response format", async ({
   await page.getByLabel("Email", { exact: true }).fill("test@example.com");
   await page.getByLabel("Message", { exact: true }).fill("Demo");
   await page.getByText("Send message").click();
-  await expect(page.getByRole("status")).toContainText("Message sent");
-  expect(calls).toEqual(["/api/ai/chat", "/api/contact"]);
+  await expect(page.getByRole("status")).toContainText("Message sent!");
+  expect(calls).toEqual([
+    "/api/ai/chat",
+    "https://formspree.io/f/mpprnndz",
+  ]);
 });
 test("International preferences and private availability", async ({ page }) => {
   for (const width of [360, 768, 1440]) {

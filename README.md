@@ -17,7 +17,7 @@ Edit `CAREER_DATES` and profile details in `data/profile.ts`, and project record
 
 ## Services
 
-Set VITE_API_BASE_URL in .env.local or as a GitHub Actions repository variable to override the existing Render endpoint in services/api.ts. Include the /api suffix. The backend must allow your frontend origin. Chat posts {message} to /ai/chat and reads {reply}. Contact posts {name,email,message} to /contact and expects {status:"SUCCESS"}. Keep provider credentials on the server. Never put them into Vite variables.
+Set `VITE_API_BASE_URL` in `.env.local` or as a GitHub Actions repository variable to override the existing Render endpoint in `services/api.ts`. Include the `/api` suffix. The backend must allow your frontend origin. Chat posts `{message}` to `/ai/chat` and reads `{reply}`. Contact posts `{name,email,message}` directly to Formspree (`VITE_FORMSPREE_URL` overrides the default endpoint in `services/api.ts`) and expects `{ok:true}`. Keep provider credentials on the server. Never put them into Vite variables.
 
 ## Deployment
 
@@ -27,4 +27,4 @@ The workflow runs checks for pull requests and deploys passing main builds using
 
 Edit data/projects.json, then build again. The second object (erp-modernization) and third object (portfolio-assistant) already have full detail pages. Keep id stable for existing bookmarks. Use overview for the preview card, problemStatement and solution for the case study, and arrays of strings for responsibilities, impact and techStack.backend. Optional githubUrl and demoUrl enable links. The first two entries are employment projects shown on Experience. The assistant gets answers from the backend and does not automatically ingest this JSON.
 
-Chat and contact wait up to 90 seconds for a cold backend. Contact is never automatically resubmitted after a timeout.
+Chat waits up to 90 seconds for a cold backend; contact waits up to 20 seconds for Formspree. Contact is never automatically resubmitted after a timeout.
