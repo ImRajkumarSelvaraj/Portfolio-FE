@@ -1,112 +1,442 @@
 <!doctype html>
 <html lang="en">
-  <meta charset="UTF-8" /><title>
-    Rajkumar Selvaraj | Java Backend Engineer
-  </title>
-  <style>
-    @page {
-      size: A4;
-      margin: 17mm;
-    }
-    body {
-      font:
-        10.5pt/1.45 Arial,
-        sans-serif;
-      color: #163037;
-      margin: 0;
-    }
-    h1 {
-      font-size: 27pt;
-      margin: 0;
-      letter-spacing: -1px;
-    }
-    h2 {
-      font-size: 12pt;
-      color: #007360;
-      border-bottom: 1px solid #a4c2be;
-      padding-bottom: 4px;
-      margin: 17px 0 7px;
-    }
-    h3 {
-      font-size: 11pt;
-      margin: 12px 0 5px;
-    }
-    b {
-      float: right;
-    }
-    a {
-      color: #006753;
-    }
-    ul {
-      margin: 5px 0;
-      padding-left: 18px;
-    }
-    li {
-      margin: 4px 0;
-    }
-    p {
-      margin: 8px 0;
-    }
-  </style>
-  <h1>Rajkumar Selvaraj</h1>
-  <strong>Java Backend Engineer · Chennai, India</strong>
-  <p>
-    <a href="mailto:rajvdm992@gmail.com">rajvdm992@gmail.com</a> &nbsp; /
-    &nbsp; <a href="https://github.com/ImRajkumarSelvaraj">GitHub</a> &nbsp; /
-    &nbsp;
-    <a href="https://imrajkumarselvaraj.github.io/Portfolio-FE/">Portfolio</a>
-  </p>
-  <p>
-    Backend engineer with 3+ years in financial software and ERP modernization.
-    Helped take a Java and Spring Boot lending platform from proof of concept to
-    production in a team of 3–4 developers. Independently built the bond
-    management module.
-  </p>
-  <h2>Professional experience</h2>
-  <b>Sep 2023 – Dec 2026</b
-  ><strong>Software Developer · Zuci Systems</strong>
-  <h3>ERP modernization · Apr – Dec 2026</h3>
-  <ul>
-    <li>
-      Investigated regressions following an AI-assisted migration from IBM RPGLE
-      to Python and Flask. Restored missing endpoints and corrected response
-      formats, mappings and business logic.
-    </li>
-    <li>
-      Deployed containerized services to Google Cloud Run via Cloud Build and
-      investigated production issues using Cloud Logging.
-    </li>
-  </ul>
-  <h3>Loan and bond management · Sep 2023 – Apr 2026</h3>
-  <ul>
-    <li>
-      Built the first Apache Fineract proof of concept and helped replace
-      spreadsheet workflows with a centralized lending platform.
-    </li>
-    <li>
-      Extended the loan engine to calculate bond interest and schedule
-      independent principal and interest payments. Implemented floating rates
-      and recalculation after bond sales.
-    </li>
-    <li>
-      Connected four financial systems using REST APIs and scheduled jobs.
-      Automated daily interest and charge accrual entries.
-    </li>
-    <li>
-      Extended database schemas, added change auditing and investigated
-      production issues in transaction processing and accounting.
-    </li>
-    <li>Configured Jenkins deployments with Gradle, Docker and Liquibase.</li>
-  </ul>
-  <h2>Technical skills</h2>
-  <strong>Backend</strong>
-  · Java 17, Spring Boot, JPA, Hibernate, Apache Fineract, Python, Flask<br />
-  <strong>Data</strong>
-  · PostgreSQL, MySQL, SQL Server, Liquibase, indexing and query optimization<br />
-  <strong>Testing and delivery</strong>
-  · JUnit, Mockito, Jenkins, Git, Docker, Gradle, Nginx, Google Cloud
-  <h2>Education and recognition</h2>
-  Oracle Certified Associate, Java SE 8 Programmer · 2024<br />Cynosure Sky
-  Walker Award · Q4 2025<br />B.E. Electronics and Communication Engineering ·
-  Muthayammal Engineering College · 2023
+<head>
+<meta charset="utf-8" />
+<title>Rajkumar Selvaraj — Personal Resume</title>
+<style>
+  @page { size: A4; margin: 8.5mm 11mm 8.5mm 11mm; }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #162226;
+    font-size: 7.85pt;
+    line-height: 1.28;
+    background: #fff;
+  }
+  a { color: #0f6b5d; text-decoration: none; }
+  .header {
+    border-bottom: 2px solid #0f766e;
+    padding-bottom: 5.5px;
+    margin-bottom: 7px;
+  }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 18pt;
+    letter-spacing: -0.025em;
+    color: #0b181b;
+    line-height: 1.06;
+  }
+  .subtitle {
+    margin: 2px 0 0;
+    font-size: 9.2pt;
+    font-weight: 700;
+    color: #0f766e;
+  }
+  .submeta {
+    font-size: 7.9pt;
+    color: #415559;
+    font-weight: 600;
+    text-align: right;
+  }
+  .contacts {
+    display: flex;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    align-items: center;
+    gap: 0 7px;
+    margin-top: 4px;
+    font-size: 7.25pt;
+    color: #2f4347;
+  }
+  .contacts span.sep { color: #9ab2ae; }
+  section { margin-bottom: 7px; }
+  h2 {
+    margin: 0 0 3.5px;
+    font-size: 8.1pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.085em;
+    color: #0f6b5d;
+    border-bottom: 1px solid #d4e3e0;
+    padding-bottom: 2px;
+  }
+  p { margin: 0 0 2.5px; color: #243539; }
+  .summary-meta {
+    margin-top: 2px;
+    font-size: 7.45pt;
+    color: #3f575c;
+  }
+  .role-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 1px;
+  }
+  .role-title { font-size: 9pt; font-weight: 700; color: #0c1a1d; }
+  .dates {
+    font-size: 7.55pt;
+    font-weight: 600;
+    color: #466065;
+    white-space: nowrap;
+  }
+  .intern-line {
+    font-size: 7.5pt;
+    color: #4c6469;
+    margin: 0 0 2.5px;
+  }
+  ul {
+    margin: 1.5px 0 2.5px;
+    padding-left: 13px;
+  }
+  li {
+    margin: 1.2px 0;
+    color: #243539;
+  }
+  .project {
+    margin-top: 5px;
+    padding: 5.5px 8px;
+    border: 1px solid #d8e5e2;
+    border-left: 3px solid #0f766e;
+    border-radius: 4px;
+    background: #f8fbfa;
+    break-inside: avoid;
+  }
+  .project-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 2px;
+  }
+  .project-title { font-size: 8.65pt; font-weight: 700; color: #0b181b; }
+  .project-domain {
+    font-size: 6.9pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #0f6b5d;
+    margin-left: 5px;
+  }
+  .flow-note {
+    margin: 2.5px 0;
+    padding: 2.5px 5.5px;
+    background: #eef6f4;
+    border-radius: 3px;
+    font-size: 7.25pt;
+    color: #1f3c38;
+  }
+  .changes-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 3px 0;
+    font-size: 7.2pt;
+  }
+  .changes-table th {
+    text-align: left;
+    color: #0f6b5d;
+    font-weight: 700;
+    padding: 1.5px 4.5px;
+    border-bottom: 1px solid #cfe0dd;
+    background: #f1f7f6;
+  }
+  .changes-table td {
+    padding: 1.7px 4.5px;
+    border-bottom: 1px solid #e7efed;
+    color: #243539;
+    vertical-align: top;
+  }
+  .stack-line {
+    margin: 2.5px 0 0;
+    font-size: 7.3pt;
+    color: #365055;
+  }
+  .stack-line strong { color: #162226; }
+  .skill-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .skill-row {
+    display: grid;
+    grid-template-columns: 146px 1fr;
+    gap: 8px;
+    align-items: start;
+    padding: 4.5px 0;
+    border-bottom: 1px solid #ebf2f0;
+  }
+  .skill-row:last-child { border-bottom: 0; }
+  .skill-cat {
+    font-size: 7.95pt;
+    font-weight: 700;
+    color: #0d2124;
+    padding-top: 1.5px;
+  }
+  .skill-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .pill {
+    font-size: 7.45pt;
+    color: #183a36;
+    background: #eef5f4;
+    border: 1px solid #d1e2df;
+    border-radius: 3px;
+    padding: 1.5px 6px;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 10px;
+    break-inside: avoid;
+  }
+  .info-box {
+    border: 1px solid #d8e5e2;
+    border-radius: 4px;
+    padding: 7px 10px;
+    background: #f8fbfa;
+  }
+  .info-box strong { color: #0c1a1d; font-size: 8.6pt; display: block; }
+  .info-box .small { font-size: 7.7pt; color: #466065; margin-top: 2px; display: block; }
+  .page-break { break-before: page; }
+  .p2 section { margin-bottom: 12px; }
+  .p2 h2 { margin-bottom: 5.5px; padding-bottom: 2.5px; }
+  .p2 .project { padding: 8px 10px; }
+  .p2 .project li { margin: 2.8px 0; line-height: 1.35; }
+  .p2 p { line-height: 1.38; }
+  .footnote {
+    margin-top: 12px;
+    font-size: 7.2pt;
+    color: #60787d;
+    border-top: 1px solid #e2ece9;
+    padding-top: 5px;
+  }
+  .label-tag { font-weight: 700; color: #10322e; }
+  .p2-kicker {
+    display: flex;
+    justify-content: space-between;
+    font-size: 7.7pt;
+    color: #5b7277;
+    border-bottom: 1px solid #e2ece9;
+    padding-bottom: 3px;
+    margin-bottom: 10px;
+  }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 7.1pt; background: #eef5f4; padding: 0 3px; border-radius: 2px; }
+</style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-top">
+      <div>
+        <h1>Rajkumar Selvaraj</h1>
+        <div class="subtitle">Java Backend Engineer &nbsp;·&nbsp; Senior Software Developer</div>
+      </div>
+      <div class="submeta">
+        Zuci Systems<br/>
+        Chennai, India
+      </div>
+    </div>
+    <div class="contacts">
+      <a href="mailto:rajvdm992@gmail.com">rajvdm992@gmail.com</a>
+      <span class="sep">•</span>
+      <a href="https://www.linkedin.com/in/rajkumar-selvaraj-6bb124256">linkedin.com/in/rajkumar-selvaraj-6bb124256</a>
+      <span class="sep">•</span>
+      <a href="https://github.com/ImRajkumarSelvaraj">github.com/ImRajkumarSelvaraj</a>
+      <span class="sep">•</span>
+      <a href="https://imrajkumarselvaraj.github.io/Portfolio-FE/">imrajkumarselvaraj.github.io/Portfolio-FE</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>Professional Summary</h2>
+    <p>
+      Senior Software Developer specializing in Java and Spring Boot backend engineering across financial systems and enterprise applications—spanning Apache Fineract customization, loan and bond management workflows, financial calculations, REST APIs, external integrations, database optimization, CI/CD pipeline customization, GCP deployments, and direct international client collaboration.
+    </p>
+    <p class="summary-meta">
+      <strong>Career timeline (as of Jan 2027, IST):</strong> 4 years, 2 months since career start (internship Nov 2022) &nbsp;·&nbsp; 3 years, 5 months since full-time start (Aug 2023). Elapsed durations include any employment gaps.
+    </p>
+    <p class="summary-meta">
+      <strong>Target &amp; Mobility:</strong> Java Backend Engineer roles worldwide — particularly Germany, Europe, Canada, and Australia (open to other countries). Open to permanent international relocation or international remote work from India. I require employer-sponsored work authorization for relocation. I would be happy to discuss my availability and joining timeline directly.
+    </p>
+  </section>
+
+  <section>
+    <h2>Professional Experience</h2>
+    <div class="role-head">
+      <div class="role-title">Senior Software Developer — Zuci Systems</div>
+      <div class="dates">Aug 2023 – Dec 2026</div>
+    </div>
+    <div class="intern-line">Internship — Zuci Systems · Nov 2022 – Jul 2023</div>
+    <ul>
+      <li>Developed and customized backend services in Java, Spring Boot, and Apache Fineract for loan and bond management workflows.</li><li>Implemented financial calculations, repayment schedule recalculation, accruals, accounting entries, and scheduled ledger synchronization.</li><li>Optimized SQL queries, stored procedures, indexing, and database views across PostgreSQL, MySQL, and Microsoft SQL Server.</li><li>Modified existing Jenkins pipeline scripts, supported application deployments across GCP environments, and coordinated with DevOps teams.</li><li>Diagnosed production defects via log analysis, root cause analysis, and database troubleshooting across banking and ERP systems.</li><li>Collaborated directly with international clients and technical leads to clarify business rules, report progress, and resolve issues.</li>
+    </ul>
+
+    <div class="project">
+      <div class="project-head">
+        <div>
+          <span class="project-title">Loan &amp; Bond Management System</span>
+          <span class="project-domain">Banking · Enterprise System</span>
+        </div>
+        <div class="dates">Aug 2023 – Apr 2026</div>
+      </div>
+      <p>Customized Apache Fineract to deliver loan and bond lifecycle management, automated interest and accrual processing, repayment recalculation, scheduled ledger integration, and external API integrations.</p>
+      <div class="flow-note">
+        <strong>System Data Flow:</strong> Loan Origination System → Apache Fineract (REST API) &nbsp;|&nbsp; External Investment Platform → Apache Fineract (REST API, <strong>strictly one-way</strong> — Fineract sends no data back) &nbsp;|&nbsp; Apache Fineract → General Ledger System (scheduled processing).
+      </div>
+      <table class="changes-table">
+        <thead>
+          <tr><th>Before</th><th>With Apache Fineract</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Teams maintained loan and bond data in spreadsheets.</td><td>Apache Fineract manages both account lifecycles in one system.</td></tr><tr><td>Staff manually recalculated schedules after bond sales or rate changes.</td><td>Inbound sales and floating-rate updates trigger automatic recalculation.</td></tr><tr><td>Staff manually posted interest accruals and accounting entries.</td><td>Fineract automates entries and scheduled processing posts them to the General Ledger System.</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li>Built the initial Apache Fineract proof of concept and collaborated with a team of 3–4 developers to take the platform into production.</li><li>Customized core Fineract lending workflows and developed the bond module with separate principal and interest payment frequencies.</li><li>Implemented floating interest rate handling, bond sale processing, and automated repayment schedule recalculation.</li><li>Automated daily interest and charge accrual entries and built scheduled processing to transfer accounting entries to the General Ledger System.</li><li>Integrated four external financial systems through REST APIs and scheduled jobs, including a strictly one-way feed from an External Investment Platform.</li><li>Implemented audit tracking, optimized SQL queries and database views, and investigated production discrepancies.</li><li>Modified existing Jenkins pipeline scripts, deployed application builds, and coordinated releases with DevOps teams.</li><li>Also built a separate internal proof-of-concept Spring Boot middleware integrating a conversational interface with Apache Fineract APIs.</li>
+      </ul>
+      <p><span class="label-tag">Outcome:</span> Automated daily interest and charge accrual entries, removing manual posting for those entries. Replaced spreadsheet-based servicing with centralized loan and bond lifecycle management and scheduled ledger synchronization.</p>
+      <p class="stack-line"><strong>Tech stack:</strong> Java, Spring Boot, Apache Fineract, PostgreSQL, MySQL, SQL, REST APIs, Scheduled Jobs, Third-party API Integration, Jenkins, Pipeline Customization, Gradle, Git, Bitbucket, Docker, Linux, IntelliJ IDEA</p>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <div>
+          <span class="project-title">ERP Modernization</span>
+          <span class="project-domain">Enterprise software · Post-migration stabilization</span>
+        </div>
+        <div class="dates">Apr – Dec 2026</div>
+      </div>
+      <p>Investigated and resolved post-migration defects, API contract gaps, business logic discrepancies, and database issues following an AI-assisted IBM RPGLE to Python/Flask migration.</p>
+      <ul>
+        <li>Investigated and resolved defects introduced during an AI-assisted IBM RPGLE to Python/Flask migration (did not independently perform the full migration or build the migration engine).</li><li>Validated API responses, restored missing endpoints, verified business logic, and corrected incomplete data mappings.</li><li>Added missing database views and columns, optimized SQL queries, and troubleshot data discrepancies.</li><li>Investigated production issues using Cloud Logging and supported containerized workloads across GCP Compute Engine, Cloud SQL, and Cloud Run.</li><li>Collaborated directly with international clients and technical leads to validate fixes and unblock affected workflows.</li>
+      </ul>
+      <p><span class="label-tag">Outcome:</span> Restored affected enterprise ERP workflows and API consistency following the migration. Improved diagnostic speed for post-migration defects through structured log analysis and SQL verification.</p>
+      <p class="stack-line"><strong>Tech stack:</strong> Python, Flask, REST APIs, SQL, Query Optimization, Database Troubleshooting, GCP, Cloud Run, Compute Engine, Cloud SQL, Cloud Logging, Docker</p>
+    </div>
+  </section>
+
+  <div class="page-break"></div>
+  <div class="p2">
+  <div class="p2-kicker">
+    <span><strong>Rajkumar Selvaraj</strong> · Java Backend Engineer</span>
+    <span><a href="https://imrajkumarselvaraj.github.io/Portfolio-FE/">imrajkumarselvaraj.github.io/Portfolio-FE</a> &nbsp;·&nbsp; Page 2</span>
+  </div>
+
+  <section>
+    <h2>Technical Skills</h2>
+    <div class="skill-grid">
+      
+    <div class="skill-row">
+      <div class="skill-cat">Backend Development</div>
+      <div class="skill-items"><span class="pill">Java</span><span class="pill">Spring Boot</span><span class="pill">Spring MVC</span><span class="pill">Python</span><span class="pill">Flask</span><span class="pill">REST APIs</span><span class="pill">Scheduled Jobs</span></div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-cat">Architecture &amp; Integration</div>
+      <div class="skill-items"><span class="pill">Microservices Integration</span><span class="pill">Third-party API Integration</span><span class="pill">Enterprise System Integration</span><span class="pill">Middleware Development</span></div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-cat">Financial Systems</div>
+      <div class="skill-items"><span class="pill">Apache Fineract</span><span class="pill">Core Banking</span><span class="pill">LMS</span><span class="pill">BMS</span><span class="pill">Bond Lifecycle Management</span><span class="pill">Interest Calculations</span><span class="pill">Accruals</span><span class="pill">Repayment Schedules</span><span class="pill">Floating Interest Rates</span><span class="pill">General Ledger Integration</span></div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-cat">Database &amp; Persistence</div>
+      <div class="skill-items"><span class="pill">SQL</span><span class="pill">PostgreSQL</span><span class="pill">MySQL</span><span class="pill">Microsoft SQL Server</span><span class="pill">JPA</span><span class="pill">Hibernate</span><span class="pill">Liquibase</span><span class="pill">Stored Procedures</span><span class="pill">Indexing</span><span class="pill">Query Optimization</span><span class="pill">Execution Plan Analysis</span></div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-cat">Cloud &amp; Deployment</div>
+      <div class="skill-items"><span class="pill">GCP</span><span class="pill">Cloud Run</span><span class="pill">Compute Engine</span><span class="pill">Cloud SQL</span><span class="pill">Cloud Logging</span><span class="pill">Docker</span><span class="pill">Linux</span><span class="pill">Nginx</span></div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-cat">CI/CD &amp; Tools</div>
+      <div class="skill-items"><span class="pill">Jenkins</span><span class="pill">Pipeline Customization</span><span class="pill">Git</span><span class="pill">Bitbucket</span><span class="pill">Gradle</span><span class="pill">CI/CD</span><span class="pill">IntelliJ IDEA</span></div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-cat">Testing &amp; Troubleshooting</div>
+      <div class="skill-items"><span class="pill">JUnit</span><span class="pill">Mockito</span><span class="pill">Unit Testing</span><span class="pill">Production Debugging</span><span class="pill">Root Cause Analysis</span><span class="pill">Database Troubleshooting</span><span class="pill">Log Analysis</span></div>
+    </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Personal Project</h2>
+    <div class="project">
+      <div class="project-head">
+        <div>
+          <span class="project-title">Portfolio AI Assistant</span>
+          <span class="project-domain">Personal AI Exploration</span>
+        </div>
+        <div class="dates">Personal project</div>
+      </div>
+      <p>Built a decoupled React SPA on GitHub Pages connected to a Flask API on Render. Common hiring questions resolve locally via instant answers (including dynamic IST duration calculations), while open-ended questions route through a two-stage, bounded tool-calling loop over modular Markdown and JSON context files.</p>
+      <ul>
+        <li><strong>Frontend (Portfolio-FE, GitHub Pages):</strong> React, TypeScript, Vite, and HashRouter with a floating chat widget (home popup and scroll-to-edge docking), instant local recruiter Q&amp;As with dynamic IST duration calculations, safe JSX Markdown rendering blocking unsafe link schemes, 429 rate-limit handling, cold-start wake-up hint, one-click retry, and Playwright E2E tests.</li>
+        <li><strong>Backend (Python-Portfolio, Render):</strong> Flask API with modular Markdown/JSON context storage (<code>manifest.json</code> index and path-traversal protection), a bounded two-stage tool-calling loop across 8 read-only tools (max 2 rounds), per-IP rate limiting (10/min, 100/day), restricted CORS, transient retry, and privacy-safe usage/latency logging.</li>
+        <li><strong>Conversation history:</strong> 6-message client-side sliding history (includes instant profile answers, excludes failed turns) persisted in same-tab <code>sessionStorage</code> with schema validation on the backend.</li>
+        <li><strong>CI/CD &amp; security:</strong> GitHub Actions pipelines for frontend builds, Playwright verification, GitHub Pages deployment, and secret scanning across both repositories.</li>
+        <li><strong>Resilience &amp; scope distinction:</strong> Portfolio pages and instant recruiter answers work independently even if the backend API is sleeping or offline. Personal exploration project using selective file retrieval (no vector database, embeddings, live web retrieval, or backend accounts) — separate from the internal proof-of-concept chatbot middleware noted under banking experience.</li>
+      </ul>
+      <p class="stack-line">
+        <strong>Tech stack:</strong> Python, Flask, REST APIs, Tool-calling Agent, Modular Context Retrieval, Selective File Routing, React, TypeScript, Vite, Playwright, GitHub Pages, Render, GitHub Actions
+        &nbsp;·&nbsp;
+        <a href="https://github.com/ImRajkumarSelvaraj/Portfolio-FE">GitHub ↗</a>
+        &nbsp;·&nbsp;
+        <a href="https://imrajkumarselvaraj.github.io/Portfolio-FE/#/ai">Live demo ↗</a>
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Certifications &amp; Recognition</h2>
+    <div class="two-col">
+      <div class="info-box">
+        <strong>Oracle Certified Associate, Java SE 8 Programmer</strong>
+        <span class="small">Issuer: Oracle · Issued: May 2024</span>
+        <span class="small"><a href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=F2575E59D70A15370D8ACEBDFA22A7003F310A14F7ADDF73C8FBE874E054993B">Verify credential on Oracle ↗</a></span>
+      </div>
+      <div class="info-box">
+        <strong>Cynosure Sky Walker Award</strong>
+        <span class="small">Award · Q4 2025 · Recognized at Zuci Systems</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <div class="info-box">
+      <strong>B.E. in Electronics and Communication Engineering</strong>
+      <span class="small">Muthayammal Engineering College · 2019 – 2023</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Beyond Engineering</h2>
+    <p>
+      Outside my professional responsibilities, I explore emerging technologies, AI-driven innovation, digital content creation, visual storytelling, and building personal projects. I am particularly interested in the intersection of technology and creativity, exploring how modern tools can enhance productivity, simplify workflows, and bring ideas to life.
+    </p>
+  </section>
+
+  <section>
+    <h2>Direct Contact &amp; Online Links</h2>
+    <p>
+      <strong>Email:</strong> <a href="mailto:rajvdm992@gmail.com">rajvdm992@gmail.com</a> &nbsp;·&nbsp;
+      <strong>Contact Form:</strong> <a href="https://imrajkumarselvaraj.github.io/Portfolio-FE/#/contact">imrajkumarselvaraj.github.io/Portfolio-FE/#/contact</a><br/>
+      <strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/rajkumar-selvaraj-6bb124256">https://www.linkedin.com/in/rajkumar-selvaraj-6bb124256</a> &nbsp;·&nbsp;
+      <strong>GitHub:</strong> <a href="https://github.com/ImRajkumarSelvaraj">https://github.com/ImRajkumarSelvaraj</a>
+    </p>
+  </section>
+
+  <div class="footnote">
+    Public-safe personal résumé generated strictly from verified portfolio data. Client names and proprietary platforms are anonymized. Private phone number, notice period, expected relieving date, and salary expectations are intentionally omitted.
+  </div>
+  </div>
+</body>
 </html>
