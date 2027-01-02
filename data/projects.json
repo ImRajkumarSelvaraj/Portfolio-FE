@@ -5,46 +5,54 @@
     "domain": "Banking",
     "projectType": "Enterprise System",
     "duration": "Aug 2023 – Apr 2026",
-    "overview": "I built the bond module for an Apache Fineract platform, from interest calculations to repayment schedules and automated sales.",
-    "problemStatement": "Teams tracked loans and bonds in spreadsheets. After a bond sale, staff had to update the account, recalculate the schedule and create accounting entries by hand.",
-    "solution": "I built a bond module in Apache Fineract to manage the account lifecycle alongside loans. The module supports different payment frequencies for principal and interest and recalculates schedules after sales and floating rate changes.",
+    "role": "Senior Software Developer",
+    "overview": "Customized Apache Fineract to deliver loan and bond lifecycle management, automated interest and accrual processing, repayment recalculation, scheduled ledger integration, and external API integrations.",
+    "problemStatement": "Teams tracked loans and bonds in spreadsheets. After a bond sale or rate update, staff had to adjust accounts, recalculate schedules, and post accounting entries manually.",
+    "solution": "Developed and customized a bond module inside Apache Fineract alongside core loan servicing. The platform supports independent principal and interest payment frequencies, floating interest rates, bond sale processing, automated schedule recalculation, accrual automation, and scheduled accounting integration with the General Ledger System.",
     "keyFeatures": [
-      "Loan and bond lifecycle management",
-      "Automated repayment schedule generation",
-      "Support for bond sale and payout events",
-      "Floating interest rate implementation",
-      "Automated accounting entry creation",
-      "Integration with external systems using REST APIs",
-      "Scheduler-based synchronization jobs"
+      "Apache Fineract customization for core lending and bond servicing",
+      "Loan and bond lifecycle management (LMS / BMS)",
+      "Separate principal and interest payment frequencies",
+      "Floating interest rate handling",
+      "Automated repayment schedule recalculation",
+      "Bond sale and payout event processing",
+      "Automated interest and charge accrual entries",
+      "Accounting entry generation and General Ledger System integration",
+      "Audit tracking for loan and bond records",
+      "Scheduled batch and synchronization jobs",
+      "External REST API integrations",
+      "Jenkins pipeline modifications and application deployments"
     ],
     "responsibilities": [
-      "Built the first proof of concept and helped a team of 3–4 developers take the platform into production.",
-      "Extended the loan engine so principal and interest could follow independent payment schedules.",
-      "Implemented floating interest rates and automatic schedule recalculation after bond sales.",
-      "Integrated four financial systems through REST APIs and scheduled jobs.",
-      "Added audit tracking for loan and bond records and investigated production discrepancies.",
-      "Customized charges and fees and configured the Fineract frontend and backend."
+      "Built the initial Apache Fineract proof of concept and collaborated with a team of 3–4 developers to take the platform into production.",
+      "Customized core Fineract lending workflows and developed the bond module with separate principal and interest payment frequencies.",
+      "Implemented floating interest rate handling, bond sale processing, and automated repayment schedule recalculation.",
+      "Automated daily interest and charge accrual entries and built scheduled processing to transfer accounting entries to the General Ledger System.",
+      "Integrated four external financial systems through REST APIs and scheduled jobs, including a strictly one-way feed from an External Investment Platform.",
+      "Implemented audit tracking, optimized SQL queries and database views, and investigated production discrepancies.",
+      "Modified existing Jenkins pipeline scripts, deployed application builds, and coordinated releases with DevOps teams.",
+      "Also built a separate internal proof-of-concept Spring Boot middleware integrating a conversational interface with Apache Fineract APIs."
     ],
     "architecture": {
-      "description": "Two systems send data into Fineract. The investment platform integration is strictly one-way. Select a workflow to follow the data.",
+      "description": "Two external systems send data into Apache Fineract via REST APIs. The External Investment Platform integration is strictly one-way — Fineract sends no data back. Accounting entries transfer to the General Ledger System through scheduled processing. Select a workflow to trace the flow.",
       "components": [
         "Loan Origination System",
         "Loan & Bond Management System (Apache Fineract)",
-        "General Ledger",
+        "General Ledger System",
         "External Investment Platform"
       ],
       "changes": [
         [
-          "Teams updated loan and bond spreadsheets.",
-          "Fineract manages both account types in one place."
+          "Teams maintained loan and bond data in spreadsheets.",
+          "Apache Fineract manages both account lifecycles in one system."
         ],
         [
-          "Staff manually recalculated schedules after a sale.",
-          "An inbound sale triggers automatic recalculation."
+          "Staff manually recalculated schedules after bond sales or rate changes.",
+          "Inbound sales and floating-rate updates trigger automatic recalculation."
         ],
         [
-          "Staff created accounting entries manually.",
-          "Fineract generates entries and a scheduled job posts them to the ledger."
+          "Staff manually posted interest accruals and accounting entries.",
+          "Fineract automates entries and scheduled processing posts them to the General Ledger System."
         ]
       ]
     },
@@ -55,79 +63,132 @@
         "Apache Fineract"
       ],
       "database": [
+        "PostgreSQL",
         "MySQL",
-        "PostgreSQL"
+        "SQL"
       ],
       "integration": [
         "REST APIs",
-        "Scheduler Jobs"
+        "Scheduled Jobs",
+        "Third-party API Integration"
       ],
       "tools": [
         "Jenkins",
+        "Pipeline Customization",
+        "Gradle",
         "Git",
         "Bitbucket",
-        "IntelliJ IDE",
+        "Docker",
         "Linux",
-        "Gradle",
-        "Docker"
+        "IntelliJ IDEA"
       ]
     },
     "impact": [
       "Automated daily interest and charge accrual entries, removing manual posting for those entries.",
-      "Replaced spreadsheet workflows with a shared system for loan and bond servicing."
+      "Replaced spreadsheet-based servicing with centralized loan and bond lifecycle management and scheduled ledger synchronization."
     ],
     "githubUrl": null,
-    "demoUrl": null,
-    "role": "Software Developer"
+    "demoUrl": null
   },
   {
     "id": "erp-modernization",
     "title": "ERP Modernization",
     "domain": "Enterprise software",
+    "projectType": "Post-migration stabilization",
     "duration": "Apr – Dec 2026",
-    "role": "Software Developer",
-    "overview": "I investigated regressions after an AI-assisted migration from IBM RPGLE to Python and Flask.",
-    "problemStatement": "Missing endpoints, different response formats and incomplete data mappings disrupted existing ERP workflows.",
-    "solution": "I traced affected requests through Flask handlers and database views, then corrected the API contracts and business rules.",
+    "role": "Senior Software Developer",
+    "overview": "Investigated and resolved post-migration defects, API contract gaps, business logic discrepancies, and database issues following an AI-assisted IBM RPGLE to Python/Flask migration.",
+    "problemStatement": "Following an AI-assisted migration from legacy IBM RPGLE to Python and Flask, missing endpoints, mismatched API response formats, incomplete data mappings, and database discrepancies disrupted enterprise ERP workflows.",
+    "solution": "Traced affected workflows end to end across Flask handlers, business rules, SQL queries, and database views—validating API responses against legacy behavior, resolving data-mapping gaps, and verifying fixes across GCP environments in collaboration with international stakeholders.",
+    "keyFeatures": [
+      "Post-migration defect investigation following IBM RPGLE to Python/Flask migration",
+      "API response validation and missing endpoint restoration",
+      "Business logic verification against legacy behavior",
+      "Data mapping and database view corrections",
+      "SQL optimization and database troubleshooting",
+      "Production debugging and log analysis on GCP"
+    ],
     "responsibilities": [
-      "Restored missing endpoints and corrected response formats.",
-      "Added missing database views and columns.",
-      "Used Cloud Logging to investigate production issues and Cloud Build to deploy services to Cloud Run."
+      "Investigated and resolved defects introduced during an AI-assisted IBM RPGLE to Python/Flask migration (did not independently perform the full migration or build the migration engine).",
+      "Validated API responses, restored missing endpoints, verified business logic, and corrected incomplete data mappings.",
+      "Added missing database views and columns, optimized SQL queries, and troubleshooted data discrepancies.",
+      "Investigated production issues using Cloud Logging and supported containerized workloads across GCP Compute Engine, Cloud SQL, and Cloud Run.",
+      "Collaborated directly with international clients and technical leads to validate fixes and unblock affected workflows."
     ],
     "techStack": {
       "backend": [
         "Python",
         "Flask",
+        "REST APIs"
+      ],
+      "database": [
         "SQL",
-        "Google Cloud Run"
+        "Query Optimization",
+        "Database Troubleshooting"
+      ],
+      "cloud": [
+        "GCP",
+        "Cloud Run",
+        "Compute Engine",
+        "Cloud SQL",
+        "Cloud Logging",
+        "Docker"
       ]
     },
     "impact": [
-      "Restored affected ERP workflows after migration."
-    ]
+      "Restored affected enterprise ERP workflows and API consistency following the migration.",
+      "Improved diagnostic speed for post-migration defects through structured log analysis and SQL verification."
+    ],
+    "githubUrl": null,
+    "demoUrl": null
   },
   {
     "id": "portfolio-assistant",
     "title": "Portfolio AI Assistant",
     "domain": "Personal project",
+    "projectType": "Personal AI Exploration",
     "duration": "Personal project",
     "role": "Developer",
-    "overview": "A chat interface where visitors can ask about my engineering work and open relevant case studies.",
-    "problemStatement": "Recruiters may have a specific technical question before reading a full case study.",
-    "solution": "The React client sends questions to a backend API. Visitors can still read every project if the API is offline.",
+    "overview": "A personal full-stack project combining a React/TypeScript chat interface with a Python Flask tool-calling backend that selectively retrieves modular portfolio context files.",
+    "problemStatement": "Recruiters visiting a portfolio often want fast answers to specific technical or hiring questions without reading through every case study.",
+    "solution": "Built a decoupled React SPA on GitHub Pages connected to a Flask API on Render. Common hiring questions resolve locally via instant answers (including dynamic IST duration calculations), while open-ended questions route through a two-stage, bounded tool-calling loop over modular Markdown and JSON context files.",
+    "keyFeatures": [
+      "Floating chat widget with home prompt popup and scroll-to-edge docking",
+      "Instant local recruiter Q&As with dynamic IST career duration calculation",
+      "Selective retrieval across 8 read-only tools indexed by manifest.json (max 2 tool rounds)",
+      "6-message client-side sliding conversation history with same-tab sessionStorage persistence",
+      "Safe JSX Markdown renderer blocking unsafe link schemes",
+      "Per-IP rate limiting (10/min, 100/day), restricted CORS, transient retry, and privacy-safe usage logging"
+    ],
     "responsibilities": [
-      "Built the chat UI with starter questions and a clear conversation control.",
-      "Handled timeouts and unexpected responses with links back to the portfolio."
+      "Built the React, TypeScript, and Vite frontend with HashRouter, floating bot launcher, 429 rate-limit handling, cold-start wake-up hint, one-click retry, and Playwright E2E tests.",
+      "Implemented the Flask backend with modular context storage (path-traversal protection), two-stage tool-calling loop, schema-validated sliding history, CORS restrictions, and rate limiting.",
+      "Configured GitHub Actions CI for frontend builds, Playwright verification, GitHub Pages deployment, and secret scanning across both repositories."
     ],
     "techStack": {
       "backend": [
+        "Python",
+        "Flask",
+        "REST APIs"
+      ],
+      "integration": [
+        "Tool-calling Agent",
+        "Modular Context Retrieval",
+        "Selective File Routing"
+      ],
+      "tools": [
         "React",
         "TypeScript",
-        "REST APIs"
+        "Vite",
+        "Playwright",
+        "GitHub Pages",
+        "Render",
+        "GitHub Actions"
       ]
     },
     "impact": [
-      "The profile and project pages load without waiting for a chat service."
+      "Portfolio pages and instant recruiter answers work independently even if the backend API is sleeping or offline.",
+      "Demonstrates practical personal exploration of modular context retrieval and full-stack integration (distinct from professional backend engineering work and the separate internal chatbot middleware PoC)."
     ],
     "githubUrl": "https://github.com/ImRajkumarSelvaraj/Portfolio-FE",
     "demoUrl": "#/ai"

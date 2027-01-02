@@ -12,22 +12,22 @@ const paths = [
   {
     name: "Overview",
     detail:
-      "Both APIs bring data into Fineract. A scheduled job posts accounting entries to the general ledger.",
+      "Both APIs bring data into Apache Fineract. A scheduled job transfers accounting entries to the General Ledger System.",
   },
   {
     name: "Origination",
     detail:
-      "The origination system sends approved loan and bond data to Fineract via API. Fineract manages the account and generates its repayment schedule.",
+      "The Loan Origination System sends approved loan and bond data to Apache Fineract via REST API. Fineract manages the account and generates its repayment schedule.",
   },
   {
     name: "Bond sale",
     detail:
-      "When an investor buys a bond, the investment platform sends the sale to Fineract via API. Fineract updates the account and recalculates its repayment schedule. No data flows back to the platform.",
+      "When an investor buys a bond, the External Investment Platform sends the sale to Apache Fineract via REST API. Fineract updates the account and recalculates its repayment schedule. No data flows back to the platform.",
   },
   {
     name: "Accounting",
     detail:
-      "Fineract generates accounting entries for financial transactions. A scheduled job transfers those entries to the general ledger for reporting.",
+      "Apache Fineract generates accounting entries for financial transactions. A scheduled job transfers those entries to the General Ledger System for reporting.",
   },
 ];
 function Transfer({ label, method }: { label: string; method: string }) {

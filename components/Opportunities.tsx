@@ -76,8 +76,9 @@ export default function Opportunities() {
           Where I can work<span>.</span>
         </h2>
         <p>
-          I’m looking for Java backend roles worldwide. I can relocate
-          permanently or join an international team remotely from India.
+          I’m looking for Java Backend Engineer roles worldwide. I’m open to
+          permanent international relocation or international remote work from
+          India.
         </p>
         <p>
           {profile.sponsorship} {profile.availability}

@@ -200,9 +200,9 @@
   }
 }
 
-@media (max-width: 480px) {
-  .chat-widget-popup-link {
-    white-space: normal;
+@media (max-width: 580px) {
+  .chat-widget-popup {
+    display: none;
   }
 }
 

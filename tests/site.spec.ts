@@ -10,7 +10,9 @@ for (const width of [360, 768, 1440]) {
     await page.setViewportSize({ width, height: 880 });
     await page.route("**/api/**", (r) => r.abort());
     await page.goto("./");
-    await expect(page.getByText("Java Backend Engineer")).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Java Backend Engineer" }),
+    ).toBeVisible();
     const pdf = page.waitForEvent("download");
     await page.getByText("Download résumé").click();
     expect((await pdf).suggestedFilename()).toMatch(/Resume.pdf$/);
@@ -69,7 +71,9 @@ for (const width of [360, 768, 1440]) {
     }
     if (width < 950) await page.getByLabel("Toggle navigation").click();
     await page.getByRole("link", { name: "Home", exact: true }).click();
-    await expect(page.getByText("Java Backend Engineer")).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Java Backend Engineer" }),
+    ).toBeVisible();
   });
 }
 test("Chat and contact handle errors and successes", async ({ page }) => {
@@ -149,8 +153,9 @@ test("Case studies use local details and the live API response format", async ({
   await page.goto("./#/projects");
   await page.getByText("ERP Modernization", { exact: true }).click();
   await expect(
-    page.getByText("Added missing database views and columns."),
+    page.getByText("Added missing database views and columns, optimized SQL queries"),
   ).toBeVisible();
+  await expect(page.locator("main")).not.toContainText("Cloud Build");
   await page.goto("./#/projects/portfolio-assistant");
   await page.getByText("Try the assistant").click();
   expect(calls).toEqual([]);
@@ -184,7 +189,7 @@ test("International preferences and private availability", async ({ page }) => {
     await page.setViewportSize({ width, height: 850 });
     await page.goto("./");
     await expect(page.locator(".hero")).toContainText(
-      "employer visa sponsorship",
+      "employer-sponsored work authorization",
     );
     for (const region of ["Canada", "Australia", "India", "Europe"]) {
       await page.getByRole("button", { name: region, exact: true }).click();
@@ -211,10 +216,10 @@ test("Recruiter answers work without the AI service", async ({ page }) => {
   await page.goto("./#/ai");
   for (const [label, answer] of [
     ["Where is Rajkumar open to relocating?", "Germany"],
-    ["Does he need visa sponsorship?", "requires employer visa sponsorship"],
+    ["Does he need visa sponsorship?", "employer-sponsored work authorization"],
     ["Can he work remotely from India?", "Chennai"],
-    ["When can he join?", "discuss a start date"],
-    ["Which roles is Rajkumar looking for?", "Java backend"],
+    ["When can he join?", "discuss his availability and joining timeline directly"],
+    ["Which roles is Rajkumar looking for?", "Java Backend Engineer"],
     ["How has he worked with international clients?", "daily stand-ups"],
   ]) {
     await page.getByText(label, { exact: true }).click();
@@ -305,10 +310,14 @@ test("UI renders dynamic career durations, confirmed dates, and local recruiter 
   });
   await page.clock.setFixedTime(new Date("2027-01-01T06:00:00Z"));
   await page.goto("./");
+  await expect(page).toHaveTitle("Rajkumar Selvaraj | Java Backend Engineer");
   await expect(page.locator(".hero")).toContainText(
-    "I have experience building financial systems, enterprise applications, and REST APIs",
+    "Senior Software Developer · Zuci Systems",
   );
-  await expect(page.locator(".hero")).toContainText("ERP modernization");
+  await expect(page.locator(".hero")).toContainText(
+    "I have experience in Java and Spring Boot backend engineering",
+  );
+  await expect(page.locator(".hero")).toContainText("Apache Fineract customization");
   await expect(page.locator(".hero .meta")).toContainText(
     "4 years, 2 months since career start",
   );
@@ -318,33 +327,59 @@ test("UI renders dynamic career durations, confirmed dates, and local recruiter 
   );
 
   await page.goto("./#/about");
+  await expect(page).toHaveTitle("About | Rajkumar Selvaraj");
   await expect(page.locator("main")).toContainText("4 years, 2 months ago");
   await expect(page.locator("main")).toContainText("3 years, 5 months ago");
-  await expect(page.locator("main")).toContainText(
-    "Outside my professional responsibilities, I explore emerging technologies, AI-driven innovation, digital content creation, and visual storytelling.",
-  );
+  await expect(page.locator("main")).toContainText("personal projects");
   await expect(page.locator("main")).not.toContainText("camera angle");
+  await expect(page.locator(".cert-card").first()).toContainText(
+    "Oracle Certified Associate, Java SE 8 Programmer",
+  );
+  await expect(page.locator(".cert-card").first()).toContainText(
+    "Issuer: Oracle · Issued: May 2024",
+  );
+  await expect(
+    page.locator(".cert-card").first().getByRole("link", {
+      name: "Verify credential ↗",
+    }),
+  ).toHaveAttribute(
+    "href",
+    "https://catalog-education.oracle.com/ords/certview/sharebadge?id=F2575E59D70A15370D8ACEBDFA22A7003F310A14F7ADDF73C8FBE874E054993B",
+  );
+  await expect(
+    page.locator(".cert-card").first().getByRole("link", {
+      name: "Verify credential ↗",
+    }),
+  ).toHaveAttribute("target", "_blank");
 
   await page.goto("./#/experience");
+  await expect(page).toHaveTitle("Experience | Rajkumar Selvaraj");
   await expect(page.locator("main")).toContainText("Zuci Systems");
   await expect(page.locator("main")).toContainText(
     "Internship · Nov 2022 – Jul 2023",
   );
   await expect(page.locator("main")).toContainText(
-    "Software Developer · Aug 2023 – Dec 2026",
+    "Senior Software Developer · Aug 2023 – Dec 2026",
   );
-  await expect(page.locator("main small")).toHaveCount(4);
+  await expect(page.locator("main")).toContainText("Jenkins pipeline scripts");
+  await expect(page.locator("main small")).toHaveCount(5);
   await expect(page.locator("main")).toContainText("Aug 2023 – Apr 2026");
 
   await page.goto("./#/projects");
+  await expect(page).toHaveTitle("Projects | Rajkumar Selvaraj");
   await expect(page.locator("main h1")).toHaveCount(1);
   await expect(page.locator("main .card h2")).toHaveCount(3);
 
   await page.goto("./#/skills");
+  await expect(page).toHaveTitle("Skills | Rajkumar Selvaraj");
   await expect(page.locator("main h1")).toHaveCount(1);
-  await expect(page.locator("main .entry h2")).toHaveCount(4);
+  await expect(page.locator("main .entry h2")).toHaveCount(7);
+  await expect(page.locator("main")).not.toContainText(
+    /Java 17|Spring Security|JWT|OAuth|OpenFeign|Maven|Cloud Build|Kafka|Kubernetes/i,
+  );
 
   await page.goto("./#/projects/portfolio-assistant");
+  await expect(page).toHaveTitle("Portfolio AI Assistant | Rajkumar Selvaraj");
   await expect(page.getByRole("link", { name: "GitHub ↗" })).toHaveAttribute(
     "target",
     "_blank",
@@ -398,13 +433,17 @@ test("Floating bot widget shows home popup, docks on scroll, dismisses, and hide
     const botLink = page.getByRole("link", { name: "Ask AI about Rajkumar" });
 
     await expect(botLink).toBeVisible();
-    await expect(popup).toBeVisible();
-    await expect(popup).toContainText("Want to get to know my boss?");
     await expect(widget).not.toHaveClass(/\bdocked\b/);
-    const popupBox = await popup.boundingBox();
-    expect(popupBox?.x ?? -1).toBeGreaterThanOrEqual(0);
-    if (width === 1440) {
-      expect(popupBox?.height ?? 999).toBeLessThan(48);
+    if (width <= 580) {
+      await expect(popup).toBeHidden();
+    } else {
+      await expect(popup).toBeVisible();
+      await expect(popup).toContainText("Want to get to know my boss?");
+      const popupBox = await popup.boundingBox();
+      expect(popupBox?.x ?? -1).toBeGreaterThanOrEqual(0);
+      if (width === 1440) {
+        expect(popupBox?.height ?? 999).toBeLessThan(48);
+      }
     }
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
@@ -417,7 +456,11 @@ test("Floating bot widget shows home popup, docks on scroll, dismisses, and hide
 
     await page.evaluate(() => window.scrollTo(0, 0));
     await expect(widget).not.toHaveClass(/\bdocked\b/);
-    await expect(popup).toBeVisible();
+    if (width <= 580) {
+      await expect(popup).toBeHidden();
+    } else {
+      await expect(popup).toBeVisible();
+    }
   }
 
   // Non-home routes show the bot launcher without the home popup

@@ -2,6 +2,7 @@ export interface Project {
   id: string;
   title: string;
   domain: string;
+  projectType?: string;
   duration: string;
   role: string;
   overview: string;
@@ -13,6 +14,7 @@ export interface Project {
     backend: string[];
     database?: string[];
     integration?: string[];
+    cloud?: string[];
     tools?: string[];
   };
   architecture?: {

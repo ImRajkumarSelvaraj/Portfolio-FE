@@ -3,7 +3,12 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Download, MapPin } from "lucide-react";
 import Stack from "./Stack";
 import Projects from "./Projects";
-import { CAREER_DATES, careerDuration, profile } from "../data/profile";
+import {
+  CAREER_DATES,
+  EMPLOYMENT,
+  careerDuration,
+  profile,
+} from "../data/profile";
 import { useCareerNow } from "./useCareerNow";
 import pdf from "../data/resume.pdf?url";
 export function Resume() {
@@ -27,16 +32,21 @@ export default function Home() {
             <br />
             Selvaraj<span>.</span>
           </h1>
-          <h2>Java Backend Engineer</h2>
+          <h2>{EMPLOYMENT.specialization}</h2>
+          <div className="hero-role">
+            {EMPLOYMENT.designation} · {EMPLOYMENT.employer}
+          </div>
           <p>
-            I have experience building financial systems, enterprise
-            applications, and REST APIs—including loan and bond workflows,
-            calculation logic, system integrations, and ERP modernization using
-            Java, Spring Boot, Apache Fineract, and Python.
+            I have experience in Java and Spring Boot backend engineering across
+            financial systems and enterprise applications—spanning Apache
+            Fineract customization, loan and bond workflows, financial
+            calculations, REST APIs, external integrations, database
+            optimization, CI/CD, cloud deployments, and direct international
+            client collaboration.
           </p>
           <p className="mobility">
-            Open to permanent relocation worldwide and remote work from India.{" "}
-            {profile.sponsorship}
+            Open to permanent international relocation and remote work from
+            India. {profile.sponsorship}
           </p>
           <div className="actions">
             <Link className="btn primary" to="/projects">
